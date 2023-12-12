@@ -1,45 +1,41 @@
 <template>
     <aside class="aside is-placed-left is-expanded">
-    <div class="aside-tools">
-      <div class="aside-tools-label">
-        <span><b>Admin</b> One HTML</span>
-      </div>
-    </div>
-    <div class="menu is-menu-main">
-      <p class="menu-label">General</p>
-      <ul class="menu-list">
-        <li>
-          <a href="index.html" class="is-active router-link-active has-icon">
-            <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
-            <span class="menu-item-label">Dashboard</span>
-          </a>
-        </li>
-      </ul>
-      <p class="menu-label">Examples</p>
-      <ul class="menu-list">
-        <li>
-          <a href="tables.html" class="has-icon">
-            <span class="icon has-update-mark"><i class="mdi mdi-table"></i></span>
-            <span class="menu-item-label">Tables</span>
-          </a>
-        </li>
-        <li>
-          <a href="forms.html" class="has-icon">
-            <span class="icon"><i class="mdi mdi-square-edit-outline"></i></span>
-            <span class="menu-item-label">Forms</span>
-          </a>
-        </li>
-        <li>
-          <a href="profile.html" class="has-icon">
-            <span class="icon"><i class="mdi mdi-account-circle"></i></span>
-            <span class="menu-item-label">Profile</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </aside>
+        <div class="aside-tools">
+            <div class="aside-tools-label">
+                <span><b>corporativo EM3</b></span>
+            </div>
+        </div>
+        <div class="menu is-menu-main">
+            <p class="menu-label">Generales</p>
+            <ul class="menu-list">
+                <li v-for="seccion_m in seccion_menu" :key="seccion_m.seccion_menu_id">
+                    <NuxtLink :to="seccion_m.descripcion" class="is-active router-link-active has-icon">
+                        <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
+                        <span class="menu-item-label"> {{ seccion_m.navbar_label }} </span>
+                    </NuxtLink>
+                </li>
+            </ul>
+        </div>
+    </aside>
 </template>
 
 <script setup>
-
+    const url = 'http://127.0.0.1:8000/api/seccion_menu'
+    const { data: seccion_menu, pending, error, refresh } = await useFetch(url, {
+            onRequest({ request, options }) {
+                // Set the request headers
+                options.headers = options.headers || {}
+                options.headers.authorization = '...'
+            },
+            onRequestError({ request, options, error }) {
+                // Handle the request errors
+            },
+            onResponse({ request, response, options }) {
+                // Process the response data
+            },
+            onResponseError({ request, response, options }) {
+                // Handle the response errors
+            }
+        }
+    )
 </script>
