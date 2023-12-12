@@ -5,6 +5,9 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@pinia-plugin-persistedstate/nuxt',
   ],
+  build: {
+    transpile: ['pinia-plugin-persistedstate'],
+  },
   app: { 
     head: {
       title: 'Contplusplus',

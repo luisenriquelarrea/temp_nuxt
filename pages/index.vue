@@ -30,15 +30,15 @@
 <script setup>
     const usern = ref('')
     const passw = ref('')
-    //const useAuth = useAuthStore()
+    const useAuth = useAuthStore()
 
     const authen = () => {
         if(usern.value.length > 0 && passw.value.length > 0){
-            /*useAuth.authorize(usern.value, passw.value).then((data) => {
+            useAuth.authorize(usern.value, passw.value).then((data) => {
                 if(useAuth.isAuthenticated !== null){
-                    navigateTo('/books')
+                    navigateTo('/dashboard')
                 }
-            })*/
+            })
         }
     }
 </script>
