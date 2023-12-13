@@ -1,5 +1,4 @@
 <template>
-    <my-navigation />
     <my-table 
         :seccion_menu_id="seccion_menu_id" 
         :seccion_menu_desc="seccion_menu_desc" />
