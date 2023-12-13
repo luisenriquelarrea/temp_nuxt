@@ -21,13 +21,16 @@
         </div>
         <div class="field">
             <p class="control">
-                <button class="button is-success is-fullwidth" @click="authen">Ingresar</button>
+                <button class="button is-fullwidth" @click="authen">Ingresar</button>
             </p>
         </div>
     </div>
 </template>
 
 <script setup>
+    definePageMeta({
+        layout: false,
+    });
     const usern = ref('')
     const passw = ref('')
     const useAuth = useAuthStore()

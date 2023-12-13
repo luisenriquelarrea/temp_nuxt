@@ -7,7 +7,7 @@
             <li v-for="seccion_m in seccion_menu" :key="seccion_m.seccion_menu_id">
                 <NuxtLink :to="{
                         name: seccion_m.seccion_menu_descripcion, 
-                        params: { 
+                        query: { 
                             seccion_menu_id: seccion_m.seccion_menu_id,
                             seccion_menu_desc: seccion_m.seccion_menu_descripcion
                         } 
