@@ -3,9 +3,6 @@
 </template>
 
 <script setup>
-   /*definePageMeta({
-        layout: 'custom'
-    })*/
     const useAuth = useAuthStore()
     if(useAuth.isAuthenticated !== null){
         navigateTo('/dashboard')
