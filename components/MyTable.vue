@@ -1,5 +1,5 @@
 <template>
-    <my-modal v-show="show_modal" />
+    <my-modal v-show="show_modal" :item_id="item_id" />
     <table class="table is-bordered">
         <thead>
             <tr>
@@ -30,10 +30,11 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const show_modal = ref(false)
+    const item_id = ref(null)
 
     const toggle_modal = (status, id) => {
-        console.log(777)
-        show_modal = status
+        show_modal.value = status
+        item_id.value = id
     }
 
     const array_column = (array, column) => {

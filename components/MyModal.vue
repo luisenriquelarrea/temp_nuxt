@@ -7,7 +7,7 @@
       <button class="delete" aria-label="close"></button>
     </header>
     <section class="modal-card-body">
-      <!-- Content ... -->
+      <b>Item ID {{ item_id }}</b>
     </section>
     <footer class="modal-card-foot">
       <button class="button is-success">Save changes</button>
@@ -19,4 +19,6 @@
 
 <script setup>
     const isActive = ref(true)
+    const attrs = useAttrs()
+    const item_id = attrs.item_id
 </script>
