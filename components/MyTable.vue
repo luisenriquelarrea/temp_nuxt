@@ -1,4 +1,5 @@
 <template>
+    <my-modal v-show="show_modal" />
     <table class="table is-bordered">
         <thead>
             <tr>
@@ -14,7 +15,7 @@
                     :key="indexColumn">{{item[column]}}
                 </td>
                 <td>
-                    <i class="material-icons">mode_edit</i>
+                    <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
                     <i class="material-icons" @click="delete_item(item['id'])">delete</i>
                     <i class="material-icons" @click="change_status(item['id'], item['status'])">pause</i>
                     <i class="material-icons" @click="change_status(item['id'], item['status'])">play_circle</i>
@@ -28,6 +29,12 @@
     const attrs = useAttrs()
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
+    const show_modal = ref(false)
+
+    const toggle_modal = (status, id) => {
+        console.log(777)
+        show_modal = status
+    }
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
