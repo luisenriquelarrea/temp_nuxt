@@ -1,6 +1,10 @@
 <template>
     <div>
-    <my-modal v-if="get_item_id > 0" :item_id="get_item_id" :key="get_item_id" />
+    <my-modal 
+        v-if="get_item_id > 0" 
+        :item_id="get_item_id" 
+        :seccion_menu_id="seccion_menu_id"
+        :key="get_item_id" />
     <table class="table is-bordered">
         <thead>
             <tr>
@@ -37,34 +41,8 @@
         return item_id.value
     })
 
-    const toggle_modal = /*async*/ (status, id) => {
+    const toggle_modal = (status, id) => {
         item_id.value = id
-        /*const { data: inputssss, pending, error, refresh } = await useFetch(
-            'http://127.0.0.1:8000/api/seccion_menu_input/inputs_modifica', {
-                method: 'POST',
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    'seccion_menu_id': seccion_menu_id
-                }),
-                onRequest({ request, options }) {
-                    // Set the request headers
-                    options.headers = options.headers || {}
-                    options.headers.authorization = '...'
-                },
-                onRequestError({ request, options, error }) {
-                    // Handle the request errors
-                },
-                onResponse({ request, response, options }) {
-                    console.log(response._data)
-                    show_modal.value = status
-                },
-                onResponseError({ request, response, options }) {
-                    // Handle the response errors
-                }
-            }
-        )*/
     };
 
     const array_column = (array, column) => {
