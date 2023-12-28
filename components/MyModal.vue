@@ -32,6 +32,5 @@
 <script setup>
     const isActive = ref(true)
     const attrs = useAttrs()
-    const item_id = attrs.keyabc
-    console.log(item_id)
+    const item_id = attrs.item_id
 </script>

@@ -1,6 +1,6 @@
 <template>
     <div>
-    <my-modal :keyabc="item_id" />
+    <my-modal v-if="get_item_id > 0" :item_id="get_item_id" :key="get_item_id" />
     <table class="table is-bordered">
         <thead>
             <tr>
@@ -31,14 +31,14 @@
     const attrs = useAttrs()
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
-    const show_modal = ref(false)
     const item_id = ref(-1)
-    const inputs = ref(null)
-    const isActive = ref(true)
 
-    const toggle_modal = /*async*/ (status, iddd) => {
-        //show_modal.value = status
-        item_id.value = iddd
+    const get_item_id = computed(() => {
+        return item_id.value
+    })
+
+    const toggle_modal = /*async*/ (status, id) => {
+        item_id.value = id
         /*const { data: inputssss, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/seccion_menu_input/inputs_modifica', {
                 method: 'POST',
