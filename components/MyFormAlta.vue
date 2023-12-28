@@ -1,23 +1,25 @@
 <template>
-    <p> {{ formdata }} </p>
-    <div class="columns">
-        <div class="column is-3" v-for="input in inputs" :key="input.id">
-            <div class="field">
-                <label class="label"> {{ input.input_label }} </label>
-                <div class="control">
-                    <input 
-                        v-model="formdata[input.input_name]"
-                        class="input is-info" 
-                        :name="input.input_name" 
-                        :type="input.input_type" 
-                        :placeholder="input.input_label" />
+    <div>
+        <p> {{ formdata }} </p>
+        <div class="columns">
+            <div class="column is-3" v-for="input in inputs" :key="input.id">
+                <div class="field">
+                    <label class="label"> {{ input.input_label }} </label>
+                    <div class="control">
+                        <input 
+                            v-model="formdata[input.input_name]"
+                            class="input is-info" 
+                            :name="input.input_name" 
+                            :type="input.input_type" 
+                            :placeholder="input.input_label" />
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="column is-3">
-        <button class="button" @click="guardar">Guardar</button>
-    </div>
+        <div class="column is-3">
+            <button class="button" @click="guardar">Guardar</button>
+        </div>
+    </div><!-- root node -->
 </template>
 
 <script setup>

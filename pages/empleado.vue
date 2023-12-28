@@ -1,12 +1,14 @@
 <template>
-    <my-breadcrumb 
-        :seccion_menu_desc="seccion_menu_desc" />
-    <my-form-alta 
-        :seccion_menu_id="seccion_menu_id"
-        :seccion_menu_desc="seccion_menu_desc" />
-    <my-table 
-        :seccion_menu_id="seccion_menu_id" 
-        :seccion_menu_desc="seccion_menu_desc" />
+    <div>
+        <my-breadcrumb 
+            :seccion_menu_desc="seccion_menu_desc" />
+        <my-form-alta 
+            :seccion_menu_id="seccion_menu_id"
+            :seccion_menu_desc="seccion_menu_desc" />
+        <my-table 
+            :seccion_menu_id="seccion_menu_id" 
+            :seccion_menu_desc="seccion_menu_desc" />
+    </div><!-- root node -->
 </template>
 
 <script setup>

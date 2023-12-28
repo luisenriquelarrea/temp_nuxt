@@ -1,31 +1,6 @@
 <template>
-    <div v-show="show_modal">
-        <div class="modal" :class="{ 'is-active': isActive }">
-            <div class="modal-background"></div>
-            <div class="modal-card">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">Modal title</p>
-                    <button class="delete" @click="toggle_modal(false, -1)" aria-label="close"></button>
-                </header>
-                <section class="modal-card-body">
-                    <div class="field" v-for="input in inputs" :key="input.id">
-                        <label class="label"> {{ input.input_label }} </label>
-                        <div class="control">
-                            <input 
-                                v-model="formdata[input.input_name]"
-                                class="input is-info" 
-                                :name="input.input_name" 
-                                :type="input.input_type" 
-                                :placeholder="input.input_label" />
-                        </div>
-                    </div>
-                </section>
-                <footer class="modal-card-foot">
-                    <button class="button is-fullwidth">Save changes</button>
-                </footer>
-            </div>
-        </div>
-    </div><!-- show_modal -->
+    <div>
+    <my-modal :keyabc="item_id" />
     <table class="table is-bordered">
         <thead>
             <tr>
@@ -49,6 +24,7 @@
             </tr>
         </tbody>
     </table>
+    </div><!-- root node -->
 </template>
 
 <script setup>
@@ -56,15 +32,14 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const show_modal = ref(false)
+    const item_id = ref(-1)
+    const inputs = ref(null)
     const isActive = ref(true)
-    const inputs = ref([])
 
-    const toggle_modal = async (status, id) => {
-        if(id === -1){
-            show_modal.value = status
-            return
-        }
-        const { data: inputs, pending, error, refresh } = await useFetch(
+    const toggle_modal = /*async*/ (status, iddd) => {
+        //show_modal.value = status
+        item_id.value = iddd
+        /*const { data: inputssss, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/seccion_menu_input/inputs_modifica', {
                 method: 'POST',
                 headers: {
@@ -89,8 +64,8 @@
                     // Handle the response errors
                 }
             }
-        )
-    }
+        )*/
+    };
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
