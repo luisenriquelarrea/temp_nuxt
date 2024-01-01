@@ -7,7 +7,6 @@
                         <p class="modal-card-title">Modifica registro</p>
                         <button class="delete" aria-label="close"></button>
                     </header>
-                    <p> {{ formdata }} </p>
                     <section class="modal-card-body">
                         <div class="field" v-for="input in inputs" :key="input.id">
                             <label class="label"> {{ input.input_label }} </label>
@@ -22,7 +21,7 @@
                         </div>
                     </section>
                     <footer class="modal-card-foot">
-                        <button class="button is-fullwidth">Guardar cambios</button>
+                        <button class="button is-fullwidth" @click="modifica">Guardar cambios</button>
                     </footer>
                 </div>
         </div>
@@ -39,6 +38,33 @@
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
+    };
+
+    const modifica = async () => {
+        const { data: response, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/'+seccion_menu_desc+'/'+item_id, {
+                method: 'PUT',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formdata.value),
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                    console.log(response._data)
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
+            }
+        )
     };
 
     const { data: registro, p, e, r } = await useFetch(
@@ -82,7 +108,7 @@
             onResponse({ request, response, options }) {
                 // Process the response data
                 array_column(response._data, 'input_name').forEach(key => {
-                    formdata._rawValue[key] = registro._rawValue[key]
+                    formdata.value[key] = registro.value[key]
                 })
             },
             onResponseError({ request, response, options }) {

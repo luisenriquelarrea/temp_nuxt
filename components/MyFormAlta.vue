@@ -1,6 +1,5 @@
 <template>
     <div>
-        <p> {{ formdata }} </p>
         <div class="columns">
             <div class="column is-3" v-for="input in inputs" :key="input.id">
                 <div class="field">
