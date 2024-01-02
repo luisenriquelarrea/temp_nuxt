@@ -1,6 +1,6 @@
 <template>
     <div>
-    <my-modal 
+    <my-modal-update 
         v-if="get_item_id > 0" 
         :item_id="get_item_id" 
         :seccion_menu_id="seccion_menu_id"
