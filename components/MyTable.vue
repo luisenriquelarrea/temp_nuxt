@@ -5,6 +5,7 @@
         :item_id="get_item_id" 
         :seccion_menu_id="seccion_menu_id"
         :seccion_menu_desc="seccion_menu_desc"
+        :isActive="true"
         :key="get_item_id" />
     <table class="table is-bordered">
         <thead>

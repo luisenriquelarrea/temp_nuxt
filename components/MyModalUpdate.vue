@@ -5,7 +5,7 @@
                 <div class="modal-card">
                     <header class="modal-card-head">
                         <p class="modal-card-title">Modifica registro</p>
-                        <button class="delete" aria-label="close"></button>
+                        <button class="delete" aria-label="close" @click="toggle_active"></button>
                     </header>
                     <section class="modal-card-body">
                         <div class="field" v-for="input in inputs" :key="input.id">
@@ -29,8 +29,8 @@
 </template>
 
 <script setup>
-    const isActive = ref(true)
     const attrs = useAttrs()
+    const isActive = ref(attrs.isActive)
     const item_id = attrs.item_id
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
@@ -38,6 +38,10 @@
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
+    };
+
+    const toggle_active = () => {
+        isActive.value = !isActive.value
     };
 
     const modifica = async () => {
