@@ -1,29 +1,29 @@
 <template>
     <div>
         <div class="modal" :class="{ 'is-active': isActive }">
-                <div class="modal-background"></div>
-                <div class="modal-card">
-                    <header class="modal-card-head">
-                        <p class="modal-card-title">Modifica registro</p>
-                        <button class="delete" aria-label="close" @click="toggle_active"></button>
-                    </header>
-                    <section class="modal-card-body">
-                        <div class="field" v-for="input in inputs" :key="input.id">
-                            <label class="label"> {{ input.input_label }} </label>
-                            <div class="control">
-                                <input 
-                                    v-model="formdata[input.input_name]"
-                                    class="input is-info" 
-                                    :name="input.input_name" 
-                                    :type="input.input_type" 
-                                    :placeholder="input.input_label" />
-                            </div>
+            <div class="modal-background"></div>
+            <div class="modal-card">
+                <header class="modal-card-head">
+                    <p class="modal-card-title">Modifica registro</p>
+                    <button class="delete" aria-label="close" @click="toggle_active"></button>
+                </header>
+                <section class="modal-card-body">
+                    <div class="field" v-for="input in inputs" :key="input.id">
+                        <label class="label"> {{ input.input_label }} </label>
+                        <div class="control">
+                            <input 
+                                v-model="formdata[input.input_name]"
+                                class="input is-info" 
+                                :name="input.input_name" 
+                                :type="input.input_type" 
+                                :placeholder="input.input_label" />
                         </div>
-                    </section>
-                    <footer class="modal-card-foot">
-                        <button class="button is-fullwidth" @click="modifica">Guardar cambios</button>
-                    </footer>
-                </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button is-fullwidth" @click="modifica">Guardar cambios</button>
+                </footer>
+            </div>
         </div>
     </div><!-- root node -->
 </template>
