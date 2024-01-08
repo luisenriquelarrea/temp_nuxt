@@ -45,7 +45,11 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    console.log(response._data)
+                    if(response._data.success === false){
+                        console.log(response._data)
+                        return
+                    }
+                    formdata.value = {}
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
