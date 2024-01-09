@@ -63,7 +63,6 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    console.log(response._data)
                     toggle_active()
                     emit('refreshTable')
                 },

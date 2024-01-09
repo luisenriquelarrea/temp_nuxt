@@ -6,7 +6,7 @@
             :seccion_menu_id="seccion_menu_id"
             :seccion_menu_desc="seccion_menu_desc"
             :isActive="true"
-            @refreshTable="get_table_data"
+            @refreshTable="assign_table_data"
             :key="get_item_id" />
         <table class="table is-bordered">
             <thead>
@@ -155,10 +155,14 @@
         return data
     };
 
-    onMounted(async () => {
-        await nextTick();
+    const assign_table_data = async () => {
         await get_table_data().then(function(response){
             table_data.value = response.value
         })
+    }
+
+    onMounted(async () => {
+        await nextTick();
+        await assign_table_data()
     });
 </script>
