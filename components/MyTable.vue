@@ -20,7 +20,7 @@
             <tbody>
                 <tr v-for="(item, index) in table_data" :key="index">
                     <td v-for="(column, indexColumn) in array_column(table_properties, 'input_name')" 
-                        :key="indexColumn">{{item[column]}}
+                        :key="indexColumn" :class="(item['status'] === 0) ? 'record-inactive' : ''">{{item[column]}}
                     </td>
                     <td>
                         <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
@@ -151,7 +151,6 @@
                 }
             }
         );
-        console.log(7777)
         return data
     };
 
