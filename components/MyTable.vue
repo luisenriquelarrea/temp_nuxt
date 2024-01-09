@@ -6,6 +6,7 @@
             :seccion_menu_id="seccion_menu_id"
             :seccion_menu_desc="seccion_menu_desc"
             :isActive="true"
+            @refreshTable="get_table_data"
             :key="get_item_id" />
         <table class="table is-bordered">
             <thead>
@@ -150,6 +151,7 @@
                 }
             }
         );
+        console.log(7777)
         return data
     };
 

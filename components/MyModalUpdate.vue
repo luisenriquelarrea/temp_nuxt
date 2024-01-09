@@ -35,6 +35,7 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const formdata = ref({})
+    const emit = defineEmits(['refreshTable'])
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
@@ -63,6 +64,8 @@
                 onResponse({ request, response, options }) {
                     // Process the response data
                     console.log(response._data)
+                    toggle_active()
+                    emit('refreshTable')
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
