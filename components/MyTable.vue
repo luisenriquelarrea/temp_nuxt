@@ -25,7 +25,9 @@
                     <td>
                         <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
                         <i class="material-icons" @click="delete_item(item['id'])">delete</i>
-                        <i class="material-icons" @click="change_status(item['id'], item['status'])">{{ (item['status'] === 0) ? 'play_circle' : 'pause' }}</i>
+                        <i class="material-icons" @click="change_status(item['id'], item['status'])">
+                            {{ (item['status'] === 0) ? 'play_circle' : 'pause' }}
+                        </i>
                     </td>
                 </tr>
             </tbody>
@@ -73,7 +75,7 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    console.log(response._data)
+                    assign_table_data()
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
@@ -96,7 +98,7 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    console.log(response._data)
+                    assign_table_data()
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
