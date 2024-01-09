@@ -25,8 +25,7 @@
                     <td>
                         <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
                         <i class="material-icons" @click="delete_item(item['id'])">delete</i>
-                        <i class="material-icons" @click="change_status(item['id'], item['status'])">pause</i>
-                        <i class="material-icons" @click="change_status(item['id'], item['status'])">play_circle</i>
+                        <i class="material-icons" @click="change_status(item['id'], item['status'])">{{ (item['status'] === 0) ? 'play_circle' : 'pause' }}</i>
                     </td>
                 </tr>
             </tbody>
