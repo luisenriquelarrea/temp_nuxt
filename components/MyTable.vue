@@ -1,35 +1,35 @@
 <template>
     <div>
-    <my-modal-update 
-        v-if="get_item_id > 0" 
-        :item_id="get_item_id" 
-        :seccion_menu_id="seccion_menu_id"
-        :seccion_menu_desc="seccion_menu_desc"
-        :isActive="true"
-        :key="get_item_id" />
-    <table class="table is-bordered">
-        <thead>
-            <tr>
-                <th v-for="(column, index) in array_column(table_properties, 'input_label')" 
-                    :key="index"> {{column}}
-                </th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr v-for="(item, index) in table_data" :key="index">
-                <td v-for="(column, indexColumn) in array_column(table_properties, 'input_name')" 
-                    :key="indexColumn">{{item[column]}}
-                </td>
-                <td>
-                    <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
-                    <i class="material-icons" @click="delete_item(item['id'])">delete</i>
-                    <i class="material-icons" @click="change_status(item['id'], item['status'])">pause</i>
-                    <i class="material-icons" @click="change_status(item['id'], item['status'])">play_circle</i>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        <my-modal-update 
+            v-if="get_item_id > 0" 
+            :item_id="get_item_id" 
+            :seccion_menu_id="seccion_menu_id"
+            :seccion_menu_desc="seccion_menu_desc"
+            :isActive="true"
+            :key="get_item_id" />
+        <table class="table is-bordered">
+            <thead>
+                <tr>
+                    <th v-for="(column, index) in array_column(table_properties, 'input_label')" 
+                        :key="index"> {{column}}
+                    </th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(item, index) in table_data" :key="index">
+                    <td v-for="(column, indexColumn) in array_column(table_properties, 'input_name')" 
+                        :key="indexColumn">{{item[column]}}
+                    </td>
+                    <td>
+                        <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
+                        <i class="material-icons" @click="delete_item(item['id'])">delete</i>
+                        <i class="material-icons" @click="change_status(item['id'], item['status'])">pause</i>
+                        <i class="material-icons" @click="change_status(item['id'], item['status'])">play_circle</i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </div><!-- root node -->
 </template>
 
@@ -38,6 +38,7 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
+    const table_data = ref({})
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -130,22 +131,32 @@
         }
     )
 
-    const { data: table_data, p, e, r } = await useFetch(
-        'http://127.0.0.1:8000/api/'+seccion_menu_desc, {
-            onRequest({ request, options }) {
-                // Set the request headers
-                options.headers = options.headers || {}
-                options.headers.authorization = '...'
-            },
-            onRequestError({ request, options, error }) {
-                // Handle the request errors
-            },
-            onResponse({ request, response, options }) {
-                // Process the response data
-            },
-            onResponseError({ request, response, options }) {
-                // Handle the response errors
+    const get_table_data = async () => {
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/'+seccion_menu_desc, {
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
             }
-        }
-    )
+        );
+        return data
+    };
+
+    onMounted(async () => {
+        await nextTick();
+        await get_table_data().then(function(response){
+            table_data.value = response.value
+        })
+    });
 </script>
