@@ -8,16 +8,15 @@
             :isActive="true"
             @refreshTable="assign_table_data"
             :key="get_item_id" />
-        <p>{{ filtrodata }}</p>
         <div class="columns is-multiline">
             <div class="column is-2" v-for="input in inputs_filtro" :key="input.id">
                 <div class="field">
                     <label class="label"> {{ input.input_label }} </label>
                     <div class="control">
                         <input 
-                            v-model="filtrodata[input.input_name]"
+                            v-model="filtrodata[input.input_id]"
                             class="input is-info is-small" 
-                            :name="input.input_name" 
+                            :name="input.input_id" 
                             :type="input.input_type" 
                             :placeholder="input.input_label" />
                     </div>
@@ -66,7 +65,7 @@
     const item_id = ref(-1)
     const table_data = ref({})
     const inputs_filtro = ref({})
-    const filtrodata = ref({})
+    const filtrodata = ref({"seccion_menu_id":seccion_menu_id})
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -188,6 +187,11 @@
         return data
     };
 
+    const limpiar_inputs_filtro = async () => {
+        filtrodata.value = {"seccion_menu_id":seccion_menu_id}
+        filtrar_table_data()
+    }
+
     const filtrar_table_data = async () => {
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/'+seccion_menu_desc+'/data_filtered', {
@@ -206,7 +210,7 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    table_data.value = response.value
+                    table_data.value = response._data
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
