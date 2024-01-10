@@ -8,29 +8,9 @@
             :isActive="true"
             @refreshTable="assign_table_data"
             :key="get_item_id" />
-        <div class="columns is-multiline">
-            <div class="column is-2" v-for="input in inputs_filtro" :key="input.id">
-                <div class="field">
-                    <label class="label"> {{ input.input_label }} </label>
-                    <div class="control">
-                        <input 
-                            v-model="filtrodata[input.input_id]"
-                            class="input is-info is-small" 
-                            :name="input.input_id" 
-                            :type="input.input_type" 
-                            :placeholder="input.input_label" />
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="columns">
-            <div class="column is-1">
-                <button class="button is-small" @click="filtrar_table_data">Filtrar</button>
-            </div>
-            <div class="column is-1">
-                <button class="button is-small" @click="limpiar_inputs_filtro">Limpiar</button>
-            </div>
-        </div>
+        <my-filter 
+            :seccion_menu_id="seccion_menu_id" 
+            @filterTable="filtrar_table_data" />
         <table class="table is-bordered">
             <thead>
                 <tr>
@@ -63,9 +43,7 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
-    const table_data = ref({})
-    const inputs_filtro = ref({})
-    const filtrodata = ref({"seccion_menu_id":seccion_menu_id})
+    const table_data = ref({})  
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -158,41 +136,7 @@
         }
     )
 
-    const get_inputs_filtro = async () => {
-        const { data, pending, error, refresh } = await useFetch(
-            'http://127.0.0.1:8000/api/seccion_menu_input/inputs_filtro', {
-                method: 'POST',
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ 
-                    'seccion_menu_id': seccion_menu_id
-                }),
-                onRequest({ request, options }) {
-                    // Set the request headers
-                    options.headers = options.headers || {}
-                    options.headers.authorization = '...'
-                },
-                onRequestError({ request, options, error }) {
-                    // Handle the request errors
-                },
-                onResponse({ request, response, options }) {
-                    // Process the response data
-                },
-                onResponseError({ request, response, options }) {
-                    // Handle the response errors
-                }
-            }
-        );
-        return data
-    };
-
-    const limpiar_inputs_filtro = async () => {
-        filtrodata.value = {"seccion_menu_id":seccion_menu_id}
-        filtrar_table_data()
-    }
-
-    const filtrar_table_data = async () => {
+    const filtrar_table_data = async (filtrodata) => {
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/'+seccion_menu_desc+'/data_filtered', {
                 method: 'POST',
@@ -249,9 +193,6 @@
 
     onMounted(async () => {
         await nextTick();
-        await get_inputs_filtro().then(function(response){
-            inputs_filtro.value = response.value
-        })
         await assign_table_data()
     });
 </script>
