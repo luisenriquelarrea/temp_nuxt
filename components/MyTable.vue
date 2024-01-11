@@ -11,7 +11,7 @@
         <my-filter 
             :seccion_menu_id="seccion_menu_id" 
             @filterTable="filtrar_table_data" />
-        <table class="table is-bordered">
+        <table id="myTable" class="table is-bordered display">
             <thead>
                 <tr>
                     <th v-for="(column, index) in array_column(table_properties, 'input_label')" 
@@ -39,11 +39,12 @@
 </template>
 
 <script setup>
+    import DataTable from 'datatables.net-dt'
     const attrs = useAttrs()
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
-    const table_data = ref({})  
+    const table_data = ref({})
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -194,5 +195,12 @@
     onMounted(async () => {
         await nextTick();
         await assign_table_data()
+        const table = new DataTable('#myTable', {
+            searching: false,
+            responsive: true,
+            language: {
+                url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
+            },
+        });
     });
 </script>
