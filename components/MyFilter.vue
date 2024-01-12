@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="columns is-multiline">
+        <div class="no-print columns is-multiline">
             <div class="column is-2" v-for="input in inputs_filtro" :key="input.id">
                 <div class="field">
                     <label class="label"> {{ input.input_label }} </label>
@@ -15,7 +15,7 @@
                 </div>
             </div>
         </div>
-        <div class="columns">
+        <div class="columns no-print">
             <div class="column is-1">
                 <button class="button is-small" @click="filtrar_table_data">Filtrar</button>
             </div>

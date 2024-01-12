@@ -1,6 +1,6 @@
 <template>
     <div>
-        <nav class="breadcrumb" aria-label="breadcrumbs">
+        <nav class="breadcrumb no-print" aria-label="breadcrumbs">
             <ul>
                 <li class="my-bread"><b> {{ seccion_menu_desc }} </b></li>
                 <li><a @click="navigateBread('lista')">Lista</a></li>

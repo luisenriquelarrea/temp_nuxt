@@ -1,6 +1,6 @@
 <template>
     <div>
-        <aside class="menu my-nav">
+        <aside class="menu my-nav no-print">
             <p class="menu-label">
                 General
             </p>

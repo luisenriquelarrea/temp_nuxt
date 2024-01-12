@@ -1,21 +1,28 @@
-.my-login{
+.my-login {
     max-width: 500px;
     margin: 100px auto;
 }
 
-.my-nav{
+.my-nav {
     background-color: #fafafa;
 }
 
-.my-bread{
+.my-bread {
     text-transform: capitalize;
 }
 
-.record-inactive{
+.record-inactive {
     background-color: #ffcde9;
 }
 
-.material-icons{
+.material-icons {
     cursor: pointer;
     margin-right: 3px;
+}
+
+@media print
+{    
+    .no-print, .no-print * {
+        display: none !important;
+    }
 }

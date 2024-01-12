@@ -17,7 +17,7 @@
                     <th v-for="(column, index) in array_column(table_properties, 'input_label')" 
                         :key="index"> {{column}}
                     </th>
-                    <th>Acciones</th>
+                    <th class="no-print">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -25,7 +25,7 @@
                     <td v-for="(column, indexColumn) in array_column(table_properties, 'input_name')" 
                         :key="indexColumn" :class="(item['status'] === 0) ? 'record-inactive' : ''">{{item[column]}}
                     </td>
-                    <td>
+                    <td class="no-print">
                         <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
                         <i class="material-icons" @click="delete_item(item['id'])">delete</i>
                         <i class="material-icons" @click="change_status(item['id'], item['status'])">
