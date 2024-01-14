@@ -8,6 +8,12 @@
                     <button class="delete" aria-label="close" @click="toggle_active"></button>
                 </header>
                 <section class="modal-card-body">
+                    <my-message 
+                        v-if="is_success || is_error"
+                        :is_success="is_success"
+                        :is_error="is_error"
+                        :header="txt_header"
+                        :message="txt_message" />
                     <div class="field" v-for="input in inputs" :key="input.id">
                         <label class="label"> {{ input.input_label }} </label>
                         <div class="control">
@@ -35,7 +41,11 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const formdata = ref({})
-    const emit = defineEmits(['refreshTable'])
+    const is_success = ref(null)
+    const is_error = ref(null)
+    const txt_header = ref(null)
+    const txt_message = ref(null)
+    const emit = defineEmits(['refreshTable', 'showMessage'])
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
@@ -63,8 +73,17 @@
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
+                    if(!response.ok || typeof response._data.success !== 'undefined'){
+                        console.log(response._data)
+                        is_success.value = false
+                        is_error.value = true
+                        txt_header.value = 'Error'
+                        txt_message.value = 'Ocurrió un error al guardar registro.'
+                        return
+                    }
                     toggle_active()
                     emit('refreshTable')
+                    emit('showMessage', 'Éxito', 'Éxito al modificar registro.', true)
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors

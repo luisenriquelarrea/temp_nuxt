@@ -1,14 +1,12 @@
 <template>
     <div>
-        <article v-show="is_success || is_error" class="message" :class="{ 'is-success': is_success, 'is-danger': is_error }">
-            <div class="message-header">
-                <p>{{ txt_header }}</p>
-                <button class="delete" aria-label="delete"></button>
-            </div>
-            <div class="message-body">
-                {{ txt_message }}
-            </div>
-        </article>
+        <my-message 
+            v-if="is_success || is_error"
+            :is_success="is_success"
+            :is_error="is_error"
+            :header="txt_header"
+            :message="txt_message"
+            @closeMyMessage="close_message"/>
         <div class="columns is-multiline">
             <div class="column is-3" v-for="input in inputs" :key="input.id">
                 <div class="field">
@@ -39,6 +37,13 @@
     const is_error = ref(null)
     const txt_header = ref(null)
     const txt_message = ref(null)
+
+    const close_message = () => {
+        txt_header.value = null
+        txt_message.value = null
+        is_success.value = null
+        is_error.value = null
+    };
 
     const guardar = async () => {
         const { data: response, pending, error, refresh } = await useFetch(

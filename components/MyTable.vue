@@ -1,5 +1,13 @@
 <template>
     <div>
+        <my-message 
+            v-if="my_message"
+            :is_success="is_success"
+            :is_error="is_error"
+            :header="header"
+            :message="message"
+            :key="my_message"
+            @closeMyMessage="close_message"/>
         <my-modal-update 
             v-if="get_item_id > 0" 
             :item_id="get_item_id" 
@@ -7,6 +15,7 @@
             :seccion_menu_desc="seccion_menu_desc"
             :isActive="true"
             @refreshTable="assign_table_data"
+            @showMessage="show_message"
             :key="get_item_id" />
         <my-filter 
             :seccion_menu_id="seccion_menu_id" 
@@ -45,6 +54,11 @@
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
     const table_data = ref({})
+    const my_message = ref(false)
+    const header = ref(null)
+    const message = ref(null)
+    const is_success = ref(null)
+    const is_error = ref(null)
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -56,6 +70,22 @@
 
     const array_column = (array, column) => {
         return array.map(item => item[column]);
+    };
+
+    const show_message = (h, m, is_s) => {
+        header.value = h
+        message.value = m
+        is_success.value = is_s
+        is_error.value = !is_s
+        my_message.value = true
+    };
+
+    const close_message = () => {
+        header.value = null
+        message.value = null
+        is_success.value = null
+        is_error.value = null
+        my_message.value = false
     };
 
     const change_status = async (id, status) => {
