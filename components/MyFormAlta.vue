@@ -1,5 +1,14 @@
 <template>
     <div>
+        <article v-show="is_success || is_error" class="message" :class="{ 'is-success': is_success, 'is-danger': is_error }">
+            <div class="message-header">
+                <p>{{ txt_header }}</p>
+                <button class="delete" aria-label="delete"></button>
+            </div>
+            <div class="message-body">
+                {{ txt_message }}
+            </div>
+        </article>
         <div class="columns is-multiline">
             <div class="column is-3" v-for="input in inputs" :key="input.id">
                 <div class="field">
@@ -26,6 +35,10 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const formdata = ref({})
+    const is_success = ref(null)
+    const is_error = ref(null)
+    const txt_header = ref(null)
+    const txt_message = ref(null)
 
     const guardar = async () => {
         const { data: response, pending, error, refresh } = await useFetch(
@@ -47,8 +60,16 @@
                     // Process the response data
                     if(response._data.success === false){
                         console.log(response._data)
+                        is_success.value = false
+                        is_error.value = true
+                        txt_header.value = 'Error'
+                        txt_message.value = 'Ocurrió un error al guardar registro.'
                         return
                     }
+                    is_success.value = true
+                    is_error.value = false
+                    txt_header.value = 'Éxito'
+                    txt_message.value = 'Éxito al guardar registro.'
                     formdata.value = {}
                 },
                 onResponseError({ request, response, options }) {
