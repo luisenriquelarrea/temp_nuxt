@@ -10,7 +10,10 @@
         <div class="columns is-multiline">
             <div class="column is-3" v-for="input in inputs" :key="input.id">
                 <div class="field">
-                    <label class="label"> {{ input.input_label }} </label>
+                    <label class="label"> 
+                        {{ input.input_label }} 
+                        <span v-if="input.input_required" class="input-required">*</span>
+                    </label>
                     <div class="control">
                         <input 
                             v-model="formdata[input.input_name]"
