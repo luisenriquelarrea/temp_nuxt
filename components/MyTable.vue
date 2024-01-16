@@ -44,17 +44,26 @@
                 </tr>
             </tbody>
         </table>
+        <download-excel 
+            class="button"
+            :data="table_data"
+            :fields="table_fields"
+            :name="seccion_menu_desc+'.xlsx'">
+            Excel
+        </download-excel>
     </div><!-- root node -->
 </template>
 
 <script setup>
     import DataTable from 'datatables.net-dt'
+    import DownloadExcel from "vue-json-excel3";
     const attrs = useAttrs()
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
     const table_properties = ref({})
-    const table_data = ref({})
+    const table_fields = ref({})
+    const table_data = ref([])
     const my_message = ref(false)
     const header = ref(null)
     const message = ref(null)
@@ -72,6 +81,11 @@
     const array_column = (array, column) => {
         if(array.length > 0)
             return array.map(item => item[column])
+    };
+
+    const array_combine = (keys, values) => {
+        if(keys.length > 0 && values.length > 0)
+            return keys.reduce((r, e, i) => (r[e] = values[i], r), {})
     };
 
     const show_message = (h, m, is_s) => {
@@ -231,6 +245,10 @@
         await nextTick();
         await get_table_properties().then(function(response){
             table_properties.value = response.value
+            table_fields.value = array_combine(
+                array_column(table_properties.value, 'input_label'), 
+                array_column(table_properties.value, 'input_name')
+            )
         })
         await assign_table_data()
         const table = new DataTable('#myTable', {
