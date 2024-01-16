@@ -20,6 +20,7 @@
   "dependencies": {
     "@pinia/nuxt": "^0.5.1",
     "datatables.net-dt": "^1.13.8",
-    "pinia": "^2.1.7"
+    "pinia": "^2.1.7",
+    "vue-json-excel3": "^1.0.19"
   }
 }

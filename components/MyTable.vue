@@ -53,6 +53,7 @@
     const seccion_menu_id = attrs.seccion_menu_id
     const seccion_menu_desc = attrs.seccion_menu_desc
     const item_id = ref(-1)
+    const table_properties = ref({})
     const table_data = ref({})
     const my_message = ref(false)
     const header = ref(null)
@@ -69,7 +70,8 @@
     };
 
     const array_column = (array, column) => {
-        return array.map(item => item[column]);
+        if(array.length > 0)
+            return array.map(item => item[column])
     };
 
     const show_message = (h, m, is_s) => {
@@ -141,31 +143,34 @@
         )
     };
 
-    const { data: table_properties, pending, error, refresh } = await useFetch(
-        'http://127.0.0.1:8000/api/seccion_menu_input/table_columns', {
-            method: 'POST',
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ 
-                'seccion_menu_id': seccion_menu_id
-            }),
-            onRequest({ request, options }) {
-                // Set the request headers
-                options.headers = options.headers || {}
-                options.headers.authorization = '...'
-            },
-            onRequestError({ request, options, error }) {
-                // Handle the request errors
-            },
-            onResponse({ request, response, options }) {
-                // Process the response data
-            },
-            onResponseError({ request, response, options }) {
-                // Handle the response errors
+    const get_table_properties = async () => {
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/seccion_menu_input/table_columns', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    'seccion_menu_id': seccion_menu_id
+                }),
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
             }
-        }
-    )
+        )
+        return data
+    };
 
     const filtrar_table_data = async (filtrodata) => {
         const { data, pending, error, refresh } = await useFetch(
@@ -224,6 +229,9 @@
 
     onMounted(async () => {
         await nextTick();
+        await get_table_properties().then(function(response){
+            table_properties.value = response.value
+        })
         await assign_table_data()
         const table = new DataTable('#myTable', {
             searching: false,
