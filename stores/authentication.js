@@ -6,10 +6,14 @@ export const useAuthStore = defineStore('auth', () => {
     const isAuthenticated = computed( () => {
         return authorized.value
     })
+
+    const set_authorized = (credentials) => {
+        authorized.value = credentials
+    };
     
-    async function authorize(usern, passw){
+    const authorize = async(usern, passw) => {
         const url = 'http://127.0.0.1:8000/api/user/authen'
-        const { data: response, pending, error, refresh } = await useFetch(url, {
+        const { data, pending, error, refresh } = await useFetch(url, {
                 method: 'POST',
                 headers: {
                     "Content-Type": "application/json"
@@ -28,19 +32,19 @@ export const useAuthStore = defineStore('auth', () => {
                 },
                 onResponse({ request, response, options }) {
                     // Process the response data
-                    if(typeof response._data.success === 'undefined'){
-                        authorized.value = 'authorized'
-                    }
                 },
                 onResponseError({ request, response, options }) {
                     // Handle the response errors
                 }
             }
         )
-    }
+        return data
+    };
+
     return{
         authorized,
         authorize,
+        set_authorized,
         isAuthenticated
     }
 },{persist: true})

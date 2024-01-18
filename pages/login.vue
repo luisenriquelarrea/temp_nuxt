@@ -37,10 +37,13 @@
 
     const authen = () => {
         if(usern.value.length > 0 && passw.value.length > 0){
-            useAuth.authorize(usern.value, passw.value).then((data) => {
-                if(useAuth.isAuthenticated !== null){
-                    navigateTo('/dashboard')
+            useAuth.authorize(usern.value, passw.value).then((response) => {
+                if(typeof response.value.success !== 'undefined'){
+                    console.log(response.value)
+                    return
                 }
+                useAuth.set_authorized(response.value)
+                navigateTo('/dashboard')
             })
         }
     }
