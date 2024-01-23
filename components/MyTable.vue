@@ -35,10 +35,15 @@
                         :key="indexColumn" :class="(item['status'] === 0) ? 'record-inactive' : ''">{{item[column]}}
                     </td>
                     <td class="no-print">
-                        <i class="material-icons" @click="toggle_modal(true, item['id'])">mode_edit</i>
-                        <i class="material-icons" @click="delete_item(item['id'])">delete</i>
-                        <i class="material-icons" @click="change_status(item['id'], item['status'])">
-                            {{ (item['status'] === 0) ? 'play_circle' : 'pause' }}
+                        <i v-for="(action, idx) in table_actions" 
+                            :key="idx"
+                            class="material-icons"
+                            @click="handle_function_call(action.method, item['id'], item['status'])">
+                            {{ (action.method !== 'change_status') 
+                                ? action.icon : 
+                                (action.descripcion === 'deactivate' && item['status'] === 0) ? '' : 
+                                (action.descripcion === 'deactivate' && item['status'] === 1) ? 'pause' : 
+                                (action.descripcion === 'activate' && item['status'] === 0) ? 'play_circle' : '' }}
                         </i>
                     </td>
                 </tr>
@@ -64,6 +69,7 @@
     const table_properties = ref({})
     const table_fields = ref({})
     const table_data = ref([])
+    const table_actions = ref({})
     const my_message = ref(false)
     const header = ref(null)
     const message = ref(null)
@@ -74,7 +80,7 @@
         return item_id.value
     })
 
-    const toggle_modal = (status, id) => {
+    const toggle_modal = (id) => {
         item_id.value = id
     };
 
@@ -86,6 +92,20 @@
     const array_combine = (keys, values) => {
         if(keys.length > 0 && values.length > 0)
             return keys.reduce((r, e, i) => (r[e] = values[i], r), {})
+    };
+
+    const handle_function_call = (funct, id, ...args) => {
+        switch(funct){
+            case 'delete':
+                delete_item(id)
+            break;
+            case 'update':
+                toggle_modal(id)
+            break;
+            case 'change_status':
+                change_status(id, args[0])
+            break;
+        }
     };
 
     const show_message = (h, m, is_s) => {
@@ -159,8 +179,7 @@
 
     const get_table_actions = async () => {
         const useAuth = useAuthStore()
-        console.log(useAuth.credentials)
-        return
+        const credentials = JSON.parse(useAuth.credentials)
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/accion_grupo/allowed_table_actions', {
                 method: 'POST',
@@ -168,7 +187,8 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({ 
-                    'seccion_menu_id': seccion_menu_id
+                    'seccion_menu_id': seccion_menu_id,
+                    'grupo_id': credentials.grupo_id
                 }),
                 onRequest({ request, options }) {
                     // Set the request headers
@@ -275,8 +295,8 @@
 
     onMounted(async () => {
         await nextTick();
-        await  get_table_actions().then(function(response){
-
+        await get_table_actions().then(function(response){
+            table_actions.value = response.value
         })
         await get_table_properties().then(function(response){
             table_properties.value = response.value
