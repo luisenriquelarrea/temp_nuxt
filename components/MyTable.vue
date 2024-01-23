@@ -157,6 +157,38 @@
         )
     };
 
+    const get_table_actions = async () => {
+        const useAuth = useAuthStore()
+        console.log(useAuth.credentials)
+        return
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/accion_grupo/allowed_table_actions', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    'seccion_menu_id': seccion_menu_id
+                }),
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
+            }
+        )
+        return data
+    };
+
     const get_table_properties = async () => {
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/seccion_menu_input/table_columns', {
@@ -243,6 +275,9 @@
 
     onMounted(async () => {
         await nextTick();
+        await  get_table_actions().then(function(response){
+
+        })
         await get_table_properties().then(function(response){
             table_properties.value = response.value
             table_fields.value = array_combine(

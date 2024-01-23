@@ -19,6 +19,7 @@
                     </NuxtLink>
                 </li>
             </ul>
+            <button class="button is-danger" @click="logout">Log out</button>
         </aside>
     </div><!-- root node -->
 </template>
@@ -42,4 +43,10 @@
             }
         }
     )
+
+    const logout = () => {
+        const useAuth = useAuthStore()
+        useAuth.credentials = null
+        navigateTo('/')
+    };
 </script>

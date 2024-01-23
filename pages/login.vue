@@ -42,8 +42,8 @@
                     console.log(response.value)
                     return
                 }
-                useAuth.set_authorized(response.value)
-                navigateTo('/dashboard')
+                useAuth.set_credentials(response.value)
+                navigateTo('/')
             })
         }
     }

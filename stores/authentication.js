@@ -1,14 +1,14 @@
 import { defineStore } from 'pinia'
 
 export const useAuthStore = defineStore('auth', () => {
-    const authorized = ref(null)
+    const credentials = ref(null)
 
     const isAuthenticated = computed( () => {
-        return authorized.value
+        return credentials.value
     })
 
-    const set_authorized = (credentials) => {
-        authorized.value = credentials
+    const set_credentials = (c) => {
+        credentials.value = c
     };
     
     const authorize = async(usern, passw) => {
@@ -42,9 +42,9 @@ export const useAuthStore = defineStore('auth', () => {
     };
 
     return{
-        authorized,
+        credentials,
         authorize,
-        set_authorized,
+        set_credentials,
         isAuthenticated
     }
 },{persist: true})
