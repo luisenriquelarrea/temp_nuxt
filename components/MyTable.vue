@@ -38,8 +38,8 @@
                         <i v-for="(action, idx) in table_actions" 
                             :key="idx"
                             class="material-icons"
-                            @click="handle_function_call(action.method, item['id'], item['status'])">
-                            {{ (action.method !== 'change_status') 
+                            @click="handle_function_call(action.call_method, item['id'], item['status'])">
+                            {{ (action.call_method !== 'change_status') 
                                 ? action.icon : 
                                 (action.descripcion === 'deactivate' && item['status'] === 0) ? '' : 
                                 (action.descripcion === 'deactivate' && item['status'] === 1) ? 'pause' : 
