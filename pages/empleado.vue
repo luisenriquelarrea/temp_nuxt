@@ -4,18 +4,16 @@
             <ul>
                 <li class="my-bread"><b> {{ seccion_menu_desc }} </b></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
-                    <a @click="navigateBread(breadcrumb.descripcion)">{{ breadcrumb.label }}</a>
+                    <a @click="navigate_breadcrumb(breadcrumb.call_method)">{{ breadcrumb.label }}</a>
                 </li>
-                <!--<li><a @click="navigateBread('lista')">Lista</a></li>
-                <li><a @click="navigateBread('nuevo')">Nuevo registro</a></li>-->
             </ul>
         </nav>
         <my-form-alta 
-            v-if="breadcrumbs.nuevo"
+            v-if="breadcrumbs_states.create"
             :seccion_menu_id="seccion_menu_id"
             :seccion_menu_desc="seccion_menu_desc" />
         <my-table 
-            v-if="breadcrumbs.lista"
+            v-if="breadcrumbs_states.read"
             :seccion_menu_id="seccion_menu_id" 
             :seccion_menu_desc="seccion_menu_desc" />
     </div><!-- root node -->
@@ -26,6 +24,39 @@
     const seccion_menu_id = route.query.seccion_menu_id
     const seccion_menu_desc = route.query.seccion_menu_desc
     const breadcrumbs = ref({})
+    const accion_default = ref({})
+    const breadcrumbs_states = ref({})
+
+    const array_column = (array, column) => {
+        if(array.length > 0)
+            return array.map(item => item[column])
+    };
+
+    const get_accion_default = async () => {
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/accion_basica/defaults_navbar', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
+            }
+        )
+        return data
+    };
 
     const get_navbar_permissions = async () => {
         const useAuth = useAuthStore()
@@ -59,16 +90,21 @@
         return data
     };
 
-    const navigateBread = (breadcrumb) => {
-        for(const prop in breadcrumbs.value)
-            breadcrumbs.value[prop] = false
-        for(const prop in breadcrumbs.value) {
-            (prop === breadcrumb) ? breadcrumbs.value[prop] = true : false
-        }
+    const navigate_breadcrumb = (breadcrumb) => {
+        for(const prop in breadcrumbs_states.value)
+            breadcrumbs_states.value[prop] = false
+        for(const prop in breadcrumbs_states.value)
+            (prop === breadcrumb) ? breadcrumbs_states.value[prop] = true : false
     }
 
     onMounted(async () => {
         await nextTick();
+        await get_accion_default().then(function(response){
+            accion_default.value = response.value
+            array_column(accion_default.value, 'call_method').forEach(key => {
+                breadcrumbs_states.value[key] = false
+            })
+        })
         await get_navbar_permissions().then(function(response){
             breadcrumbs.value = response.value
         })
