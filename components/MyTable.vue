@@ -50,6 +50,7 @@
             </tbody>
         </table>
         <download-excel 
+            v-if="xls_button"
             class="button"
             :data="table_data"
             :fields="table_fields"
@@ -75,6 +76,7 @@
     const message = ref(null)
     const is_success = ref(null)
     const is_error = ref(null)
+    const xls_button = ref(false)
 
     const get_item_id = computed(() => {
         return item_id.value
@@ -175,6 +177,38 @@
                 }
             }
         )
+    };
+
+    const has_xls_button = async () => {
+        const useAuth = useAuthStore()
+        const credentials = JSON.parse(useAuth.credentials)
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/accion_grupo/has_xls_button', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    'seccion_menu_id': seccion_menu_id,
+                    'grupo_id': credentials.grupo_id
+                }),
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
+            }
+        )
+        return data
     };
 
     const get_table_actions = async () => {
@@ -304,6 +338,10 @@
                 array_column(table_properties.value, 'input_label'), 
                 array_column(table_properties.value, 'input_name')
             )
+        })
+        await has_xls_button().then(function(response){
+            if(response.value.length > 0)
+                xls_button.value = true
         })
         await assign_table_data()
         const table = new DataTable('#myTable', {
