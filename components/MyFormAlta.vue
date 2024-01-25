@@ -27,9 +27,10 @@
                                 :name="input.input_name"
                                 v-model="formdata[input.input_name]" >
                                 <option 
-                                    v-for="opt in inputs_select" 
+                                    v-for="opt in inputs_select[input.modelo]" 
                                     :value="opt.id" 
                                     :key="opt.id" >
+                                    {{ opt.descripcion }}
                                 </option>
                             </select>
                         </div>
@@ -159,15 +160,15 @@
     onMounted(async () => {
         await nextTick();
         await get_inputs().then(function(response){
-            JSON.parse(response.value).forEach((item) =>{
+            response.value.forEach((item) =>{
                 if(item.input_type === 'select'){
-                    const source_modelo = item.input_type;
+                    const source_modelo = item.modelo;
                     get_input_select_data(source_modelo).then(function(resp){
                         inputs_select.value[source_modelo] = resp.value
+                        inputs.value = response.value
                     })
                 }
             })
-            inputs.value = response.value
         })
     });
 </script>
