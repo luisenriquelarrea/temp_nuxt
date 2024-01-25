@@ -5,17 +5,13 @@
                 General
             </p>
             <ul class="menu-list">
-                <li v-for="seccion_m in seccion_menu" :key="seccion_m.seccion_menu_id">
+                <li v-for="seccion in seccion_menu" :key="seccion.seccion_menu_id">
                     <NuxtLink :to="{
-                            name: seccion_m.seccion_menu_descripcion, 
-                            query: { 
-                                seccion_menu_id: seccion_m.seccion_menu_id,
-                                seccion_menu_desc: seccion_m.seccion_menu_descripcion
-                            } 
+                            name: seccion.seccion_menu_descripcion 
                         }" 
                         class="router-link-active has-icon">
                         <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
-                        <span class="menu-item-label"> {{ seccion_m.seccion_menu_navbar_label }} </span>
+                        <span class="menu-item-label"> {{ seccion.seccion_menu_navbar_label }} </span>
                     </NuxtLink>
                 </li>
             </ul>

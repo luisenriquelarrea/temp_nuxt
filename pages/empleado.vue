@@ -2,7 +2,7 @@
     <div>
         <nav class="breadcrumb no-print" aria-label="breadcrumbs">
             <ul>
-                <li class="my-bread"><b> {{ seccion_menu_desc }} </b></li>
+                <li class="my-bread"><b> {{ seccion_menu }} </b></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
                     <a @click="navigate_breadcrumb(breadcrumb.call_method)">{{ breadcrumb.label }}</a>
                 </li>
@@ -11,18 +11,18 @@
         <my-form-alta 
             v-if="breadcrumbs_states.create"
             :seccion_menu_id="seccion_menu_id"
-            :seccion_menu_desc="seccion_menu_desc" />
+            :seccion_menu_desc="seccion_menu" />
         <my-table 
             v-if="breadcrumbs_states.read"
             :seccion_menu_id="seccion_menu_id" 
-            :seccion_menu_desc="seccion_menu_desc" />
+            :seccion_menu_desc="seccion_menu" />
     </div><!-- root node -->
 </template>
 
 <script setup>
     const route = useRoute()
-    const seccion_menu_id = route.query.seccion_menu_id
-    const seccion_menu_desc = route.query.seccion_menu_desc
+    const seccion_menu = route.name
+    const seccion_menu_id = ref(null)
     const breadcrumbs = ref({})
     const accion_default = ref({})
     const breadcrumbs_states = ref({})
@@ -68,8 +68,37 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({ 
-                    'seccion_menu_id': seccion_menu_id,
+                    'seccion_menu_id': seccion_menu_id.value,
                     'grupo_id': credentials.grupo_id
+                }),
+                onRequest({ request, options }) {
+                    // Set the request headers
+                    options.headers = options.headers || {}
+                    options.headers.authorization = '...'
+                },
+                onRequestError({ request, options, error }) {
+                    // Handle the request errors
+                },
+                onResponse({ request, response, options }) {
+                    // Process the response data
+                },
+                onResponseError({ request, response, options }) {
+                    // Handle the response errors
+                }
+            }
+        )
+        return data
+    };
+
+    const get_seccion_menu = async () => {
+        const { data, pending, error, refresh } = await useFetch(
+            'http://127.0.0.1:8000/api/seccion_menu/desc', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    'seccion_menu': seccion_menu
                 }),
                 onRequest({ request, options }) {
                     // Set the request headers
@@ -99,13 +128,18 @@
 
     onMounted(async () => {
         await nextTick();
+        await get_seccion_menu().then(function(response){
+            if(response.value.length > 0){
+                seccion_menu_id.value = response.value[0].seccion_menu_id
+            }
+        })
         await get_accion_default().then(function(response){
             accion_default.value = response.value
             array_column(accion_default.value, 'call_method').forEach(key => {
                 breadcrumbs_states.value[key] = false
             })
         })
-        await get_navbar_permissions().then(function(response){
+        get_navbar_permissions().then(function(response){
             breadcrumbs.value = response.value
         })
     });
