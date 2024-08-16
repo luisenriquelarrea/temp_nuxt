@@ -7,13 +7,14 @@ export const useAuthStore = defineStore('auth', () => {
         return credentials.value
     })
 
-    const set_credentials = (c) => {
+    const set_credentials = (c: any) => {
         credentials.value = c
     };
     
-    const authorize = async(usern, passw) => {
-        const url = 'http://127.0.0.1:8000/api/user/authen'
-        const { data, pending, error, refresh } = await useFetch(url, {
+    const authorize = async(usern: string, passw: string) => {
+        const config = useRuntimeConfig()
+        const { data, pending, error, refresh } = await useFetch('user/authen', {
+                baseURL:config.public.baseURL,
                 method: 'POST',
                 headers: {
                     "Content-Type": "application/json"
@@ -25,7 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
                 onRequest({ request, options }) {
                     // Set the request headers
                     options.headers = options.headers || {}
-                    options.headers.authorization = '...'
+                    //options.headers.authorization = '...'
                 },
                 onRequestError({ request, options, error }) {
                     // Handle the request errors
