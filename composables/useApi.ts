@@ -1,8 +1,9 @@
 export const useApi = () => {
     const authentication = async(username: string, password: string) => {
-        const config = useRuntimeConfig()
-        const { data, status, error, refresh, clear } = await useFetch('user/authen', {
+        const config = useRuntimeConfig();
+        const data = await useFetch('user/authen', {
                 baseURL:config.public.baseURL,
+                mode: 'no-cors',
                 method: 'POST',
                 headers: {
                     "Content-Type": "application/json"
