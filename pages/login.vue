@@ -37,7 +37,9 @@
 
     const authentication = () => {
         if(username.value.length > 0 && password.value.length > 0){
-            useAuth.authentication(username.value, password.value).then((response) => {
+            useAuth.auth(username.value, password.value);
+            /*useAuth.authentication(username.value, password.value)
+            .then(response => {
                 console.log(response);
                 //console.log(response);
                 /*if(typeof response.value.success !== 'undefined'){
@@ -45,8 +47,8 @@
                     return;
                 }
                 useAuth.setCredentials(response.value)
-                navigateTo('/')*/
-            })
+                navigateTo('/')
+            })*/
         }
     }
 </script>
