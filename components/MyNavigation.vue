@@ -20,11 +20,14 @@
     </div><!-- root node -->
 </template>
 
-<script setup>
+<script setup lang="ts">
     const { getSeccionMenus } = useApi();
+    var seccion_menu: any = [];
 
     getSeccionMenus().then(response => {
-        console.log(response);
+        console.log("Marilu Barcenas");
+        seccion_menu = response;
+        console.log(seccion_menu);
     });
 
     const logout = () => {

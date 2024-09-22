@@ -23,6 +23,8 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    apiKey: process.env.API_KEY,
+    apiSecret: process.env.API_TOKEN,
     public: {
       baseURL: process.env.BASE_URL || 'http://127.0.0.1:8000/api/',
     },

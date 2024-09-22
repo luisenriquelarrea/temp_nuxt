@@ -13,7 +13,6 @@ export const useAuthStore = defineStore('auth', () => {
     };
     
     const auth = (username: string, password: string) => {
-        console.log(777);
         authentication(username, password).then(response => {
             console.log(response);
         });
