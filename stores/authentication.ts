@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 const { authentication } = useApi();
 
-export const useAuthStore = defineStore('auth', () => {
+export const useAuthenticationStore = defineStore('auth', () => {
     const credentials = ref(null)
 
     const isAuthenticated = computed( () => {
@@ -12,15 +12,13 @@ export const useAuthStore = defineStore('auth', () => {
         credentials.value = c
     };
     
-    const auth = (username: string, password: string) => {
-        authentication(username, password).then(response => {
-            console.log(response);
-        });
+    const getCredenctials = (username: string, password: string) => {
+        return authentication(username, password);
     };
 
     return{
         credentials,
-        auth,
+        getCredenctials,
         setCredentials,
         isAuthenticated
     }
