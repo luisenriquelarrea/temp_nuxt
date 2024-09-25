@@ -1,7 +1,13 @@
 <template>
-    <div class="message is-danger">
+    <div class="message" :class="[messageType]">
         <div class="message-body">
-            Your access keys were not allowed
+            {{ message }}
         </div>
     </div>
 </template>
+
+<script setup lang="ts">
+    const attrs = useAttrs();
+    const messageType = attrs.messageType;
+    const message = attrs.message;
+</script>

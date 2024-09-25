@@ -1,6 +1,9 @@
 <template>
     <div class="my-login">
-        <Message-Box v-show="showMessageBox"></Message-Box>
+        <Message-Box 
+            v-show="showMessageBox"
+            :messageType="messageType"
+            :message="messageError" />
         <div class="field">
             <p class="control has-icons-left has-icons-right">
                 <input class="input" type="text" placeholder="Username" v-model="username">
@@ -38,12 +41,12 @@
     const username = ref('');
     const password = ref('');
     const showMessageBox = ref(false);
+    const messageType = "is-danger";
+    const messageError = "Permission not granted.";
 
     const handleSubmit = () => {
         if(username.value.length > 0 && password.value.length > 0){
             useAuth.getCredenctials(username.value, password.value).then(response => {
-                console.log(response);
-                console.log(7777);
                 //console.log(response);
                 /*if(typeof response.value.success !== 'undefined'){
                     console.log(response.value);
