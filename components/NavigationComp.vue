@@ -21,17 +21,19 @@
 </template>
 
 <script setup lang="ts">
-    const { getSeccionMenus } = useApi();
+    const attrs = useAttrs();
+    const credentials: any = attrs.credentials;
+    const { getNavLinks } = useApi();
     var seccion_menu: any = [];
-
-    getSeccionMenus().then(response => {
+console.log(credentials);
+    getNavLinks(credentials.grupo.id).then(response => {
         console.log("Marilu Barcenas");
         seccion_menu = response;
         console.log(seccion_menu);
     });
 
     const logout = () => {
-        const useAuth = useAuthStore()
+        const useAuth = useAuthenticationStore();
         useAuth.credentials = null
         navigateTo('/')
     };

@@ -32,7 +32,7 @@
             return array.map(item => item[column])
     };
 
-    const get_accion_default = async () => {
+    /*const get_accion_default = async () => {
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/accion_basica/defaults_navbar', {
                 method: 'POST',
@@ -56,9 +56,9 @@
             }
         )
         return data
-    };
+    };*/
 
-    const get_navbar_permissions = async () => {
+    /*const get_navbar_permissions = async () => {
         const useAuth = useAuthStore()
         const credentials = JSON.parse(useAuth.credentials)
         const { data, pending, error, refresh } = await useFetch(
@@ -88,9 +88,9 @@
             }
         )
         return data
-    };
+    };*/
 
-    const get_seccion_menu = async () => {
+    /*const get_seccion_menu = async () => {
         const { data, pending, error, refresh } = await useFetch(
             'http://127.0.0.1:8000/api/seccion_menu/desc', {
                 method: 'POST',
@@ -117,7 +117,7 @@
             }
         )
         return data
-    };
+    };*/
 
     const navigate_breadcrumb = (breadcrumb) => {
         for(const prop in breadcrumbs_states.value)
@@ -128,7 +128,7 @@
 
     onMounted(async () => {
         await nextTick();
-        await get_seccion_menu().then(function(response){
+        /*await get_seccion_menu().then(function(response){
             if(response.value.length > 0){
                 seccion_menu_id.value = response.value[0].seccion_menu_id
             }
@@ -141,6 +141,6 @@
         })
         get_navbar_permissions().then(function(response){
             breadcrumbs.value = response.value
-        })
+        })*/
     });
 </script>

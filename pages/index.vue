@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-    const useAuth = useAuthStore()
+    const useAuth = useAuthenticationStore();
     if(useAuth.isAuthenticated !== null){
         navigateTo('/dashboard')
     }

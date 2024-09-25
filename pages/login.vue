@@ -47,24 +47,8 @@
     const handleSubmit = () => {
         if(username.value.length > 0 && password.value.length > 0){
             useAuth.getCredenctials(username.value, password.value).then(response => {
-                //console.log(response);
-                /*if(typeof response.value.success !== 'undefined'){
-                    console.log(response.value);
-                    return;
-                }
-                useAuth.setCredentials(response.value)
-                navigateTo('/')
-                useAuth.authentication(username.value, password.value)
-                .then(response => {
-                    console.log(response);
-                    //console.log(response);
-                    /*if(typeof response.value.success !== 'undefined'){
-                        console.log(response.value);
-                        return;
-                    }
-                    useAuth.setCredentials(response.value)
-                    navigateTo('/')
-                })*/
+                useAuth.setCredentials(response);
+                navigateTo('/');
             }).catch(err => {
                 showMessageBox.value = true;
                 return Promise.reject(err)
