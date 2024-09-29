@@ -1,6 +1,6 @@
 <template>
     <div>
-        <nav class="breadcrumb no-print" aria-label="breadcrumbs">
+        <!--<nav class="breadcrumb no-print" aria-label="breadcrumbs">
             <ul>
                 <li class="my-bread"><b> {{ seccion_menu }} </b></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
@@ -15,14 +15,18 @@
         <my-table 
             v-if="breadcrumbs_states.read"
             :seccion_menu_id="seccion_menu_id" 
-            :seccion_menu_desc="seccion_menu" />
-    </div><!-- root node -->
+            :seccion_menu_desc="seccion_menu" /> -->
+    </div>
 </template>
 
-<script setup>
-    const route = useRoute()
-    const seccion_menu = route.name
-    const seccion_menu_id = ref(null)
+<script setup lang="ts">
+    const { getBreadcrumbs } = useApi();
+    const route = useRoute();
+    console.log(route);
+    /*const seccion_menu = route.name;
+    const seccion_menu_id = route.params.seccion_menu_id;
+    const credentials = ref(route.params.credentials);
+    
     const breadcrumbs = ref({})
     const accion_default = ref({})
     const breadcrumbs_states = ref({})
@@ -30,7 +34,7 @@
     const array_column = (array, column) => {
         if(array.length > 0)
             return array.map(item => item[column])
-    };
+    };*/
 
     /*const get_accion_default = async () => {
         const { data, pending, error, refresh } = await useFetch(
@@ -119,15 +123,18 @@
         return data
     };*/
 
-    const navigate_breadcrumb = (breadcrumb) => {
+    /*const navigate_breadcrumb = (breadcrumb) => {
         for(const prop in breadcrumbs_states.value)
             breadcrumbs_states.value[prop] = false
         for(const prop in breadcrumbs_states.value)
             (prop === breadcrumb) ? breadcrumbs_states.value[prop] = true : false
-    }
+    }*/
 
     onMounted(async () => {
         await nextTick();
+        /*getBreadcrumbs(seccion_menu_id, credentials.grupo.id).then(response => {
+            console.log(response);
+        });*/
         /*await get_seccion_menu().then(function(response){
             if(response.value.length > 0){
                 seccion_menu_id.value = response.value[0].seccion_menu_id

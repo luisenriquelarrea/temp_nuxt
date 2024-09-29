@@ -17,6 +17,7 @@
 <style>
     @import url("~/assets/css/main.scss");
     @import "https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css";
-    @import "https://fonts.googleapis.com/icon?family=Material+Icons";
+    @import "https://www.w3schools.com/w3css/4/w3.css";
+    @import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css";
     @import "//cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css";
 </style>
