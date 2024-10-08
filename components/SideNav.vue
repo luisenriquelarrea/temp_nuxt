@@ -30,13 +30,13 @@
             <nav class="w3-sidebar my-sidebar" id="mySidebar">
                 <div class="w3-container w3-row">
                     <div class="w3-col s3">
-                        <Image 
+                        <!--<Image 
                             src="/logo.png" 
                             width={40}
                             height={60} 
                             alt="Logo"
                             loading="eager" 
-                            priority={true} />
+                            priority={true} /> -->
                     </div>
                     <div class="w3-col s9 w3-bar">
                         <span>Bienvenido, <strong>{{ credentials.username }}</strong></span><br/>
@@ -58,7 +58,11 @@
 
 <script setup lang="ts">
     const attrs = useAttrs();
-    const credentials: any = attrs.credentials;
+    //const credentials: any = attrs.credentials;
+    const useAuth = useAuthenticationStore();
+    const credentials:any = useAuth.credentials;
+    if(credentials === null)
+        navigateTo('/login');
     
     
 

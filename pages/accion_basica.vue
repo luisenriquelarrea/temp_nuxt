@@ -20,9 +20,16 @@
 </template>
 
 <script setup lang="ts">
-    const { getBreadcrumbs } = useApi();
+    const { 
+        getSeccionMenu, 
+        getBreadcrumbs 
+    } = useApi();
     const route = useRoute();
-    console.log(route);
+    const useAuth = useAuthenticationStore();
+    const credentials: any = useAuth.credentials;
+    if(credentials === null)
+        navigateTo('/login');
+    const seccionMenuDesc = route.path.replace("/", "");
     /*const seccion_menu = route.name;
     const seccion_menu_id = route.params.seccion_menu_id;
     const credentials = ref(route.params.credentials);
@@ -132,10 +139,16 @@
 
     onMounted(async () => {
         await nextTick();
+        getSeccionMenu(seccionMenuDesc).then(response => {
+            console.log(response);
+            getBreadcrumbs(response.id, credentials.grupo.id).then(response => {
+                console.log(response);
+            });
+        });
         /*getBreadcrumbs(seccion_menu_id, credentials.grupo.id).then(response => {
             console.log(response);
-        });*/
-        /*await get_seccion_menu().then(function(response){
+        });
+        await get_seccion_menu().then(function(response){
             if(response.value.length > 0){
                 seccion_menu_id.value = response.value[0].seccion_menu_id
             }

@@ -21,7 +21,6 @@
     const seccion_menu: any = ref([]);
 
     getNavLinks(credentials.grupo.id).then(response => {
-        seccion_menu.value = response
-        console.log(seccion_menu.value);
+        seccion_menu.value = response;
     });
 </script>

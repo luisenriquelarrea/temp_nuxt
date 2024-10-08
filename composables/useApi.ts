@@ -28,9 +28,19 @@ export const useApi = () => {
         });
     }
 
+    const getSeccionMenu = async (seccionMenu: string) => {
+        return await $fetch('/api/otherService/seccion_menu/descripcion', {
+            method: 'POST',
+            body: JSON.stringify({
+                descripcion: seccionMenu
+            })
+        });
+    }
+
     return {
         authentication,
         getBreadcrumbs,
-        getNavLinks
+        getNavLinks,
+        getSeccionMenu
     }
 }
