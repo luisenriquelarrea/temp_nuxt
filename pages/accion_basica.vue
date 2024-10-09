@@ -1,21 +1,16 @@
 <template>
     <div>
-        <!--<nav class="breadcrumb no-print" aria-label="breadcrumbs">
+        <nav class="breadcrumb no-print" aria-label="breadcrumbs">
             <ul>
-                <li class="my-bread"><b> {{ seccion_menu }} </b></li>
+                <li><a class="my-bread"><b>{{ navbarLabel }}</b></a></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
-                    <a @click="navigate_breadcrumb(breadcrumb.call_method)">{{ breadcrumb.label }}</a>
+                    <a>
+                        <i class="`fa fa-{{ breadcrumb.icon }} fa-fw"></i>
+                            {{ breadcrumb.label }}
+                    </a>
                 </li>
             </ul>
         </nav>
-        <my-form-alta 
-            v-if="breadcrumbs_states.create"
-            :seccion_menu_id="seccion_menu_id"
-            :seccion_menu_desc="seccion_menu" />
-        <my-table 
-            v-if="breadcrumbs_states.read"
-            :seccion_menu_id="seccion_menu_id" 
-            :seccion_menu_desc="seccion_menu" /> -->
     </div>
 </template>
 
@@ -30,6 +25,8 @@
     if(credentials === null)
         navigateTo('/login');
     const seccionMenuDesc = route.path.replace("/", "");
+    const navbarLabel = ref("");
+    const breadcrumbs: any = ref([]);
     /*const seccion_menu = route.name;
     const seccion_menu_id = route.params.seccion_menu_id;
     const credentials = ref(route.params.credentials);
@@ -139,10 +136,10 @@
 
     onMounted(async () => {
         await nextTick();
-        getSeccionMenu(seccionMenuDesc).then(response => {
-            console.log(response);
+        await getSeccionMenu(seccionMenuDesc).then(response => {
+            navbarLabel.value = response.navbarLabel;
             getBreadcrumbs(response.id, credentials.grupo.id).then(response => {
-                console.log(response);
+                breadcrumbs.value = response;
             });
         });
         /*getBreadcrumbs(seccion_menu_id, credentials.grupo.id).then(response => {

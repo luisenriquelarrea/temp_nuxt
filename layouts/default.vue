@@ -3,7 +3,7 @@
         <div class="column is-one-quarter no-print">
             <SideNav />
         </div>
-        <div class="column">
+        <div class="w3-main my-main column">
             <slot />
         </div>
     </div>
