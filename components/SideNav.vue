@@ -47,7 +47,7 @@
                 </div>
                 <hr></hr>
                 <div class="w3-bar-block">
-                    <AccordionComp 
+                    <AccordionComponent 
                         :credentials="credentials" />
                 </div>
             </nav>
