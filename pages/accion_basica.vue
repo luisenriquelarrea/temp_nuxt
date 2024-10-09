@@ -5,7 +5,7 @@
                 <li><a class="my-bread"><b>{{ navbarLabel }}</b></a></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
                     <a>
-                        <i class="`fa fa-{{ breadcrumb.icon }} fa-fw"></i>
+                        <i class="fa fa-{{ breadcrumb.icon }} fa-fw"></i>
                             {{ breadcrumb.label }}
                     </a>
                 </li>
