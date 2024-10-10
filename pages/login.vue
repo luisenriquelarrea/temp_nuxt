@@ -5,28 +5,30 @@
             :messageType="messageType"
             :message="messageError" />
         <div class="field">
-            <p class="control has-icons-left has-icons-right">
-                <input class="input" type="text" placeholder="Username" v-model="username">
-                <span class="icon is-small is-left">
-                    <i class="material-icons">person</i>
-                </span>
-                <span class="icon is-small is-right">
-                    <i class="material-icons">check</i>
-                </span>
-            </p>
+            <div class="control">
+                <input 
+                    class="input" 
+                    type="text" 
+                    v-model="username"
+                    placeholder="username" />
+            </div>
         </div>
         <div class="field">
-            <p class="control has-icons-left">
-                <input class="input" type="password" placeholder="Password" v-model="password">
-                <span class="icon is-small is-left">
-                    <i class="material-icons">lock</i>
-                </span>
-            </p>
+            <div class="control">
+                <input 
+                    class="input" 
+                    type="password" 
+                    v-model="password"
+                    placeholder="password" />
+            </div>
         </div>
         <div class="field">
-            <p class="control">
-                <button class="button is-fullwidth" @click="handleSubmit">Log in</button>
-            </p>
+            <div class="control">
+                <button 
+                    type="submit" 
+                    class="button is-fullwidth" 
+                    @click="handleSubmit">Log in</button>
+            </div>
         </div>
     </div>
 </template>
