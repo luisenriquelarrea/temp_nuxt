@@ -11,6 +11,9 @@
                 </li>
             </ul>
         </nav>
+        <ListaComponent 
+            :seccionMenuId="seccionMenuId"
+            :grupo="grupo" />
     </div>
 </template>
 
@@ -24,6 +27,8 @@
     const credentials: any = useAuth.credentials;
     if(credentials === null)
         navigateTo('/login');
+    const seccionMenuId = ref(-1);
+    const grupo = ref(credentials.grupo);
     const seccionMenuDesc = route.path.replace("/", "");
     const navbarLabel = ref("");
     const breadcrumbs: any = ref([]);
@@ -38,6 +43,7 @@
     onMounted(async () => {
         await nextTick();
         await getSeccionMenu(seccionMenuDesc).then(response => {
+            seccionMenuId.value = response.id;
             navbarLabel.value = response.navbarLabel;
             getBreadcrumbs(response.id, credentials.grupo.id).then(response => {
                 breadcrumbs.value = response;

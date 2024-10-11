@@ -19,6 +19,26 @@ export const useApi = () => {
         });
     }
 
+    const getInputs = async (seccionMenuId:number, columna: string) => {
+        return await $fetch('/api/otherService/seccion_menu_input/inputs', {
+            method: 'POST',
+            body: JSON.stringify({ 
+                'seccionMenuId': seccionMenuId,
+                'columna': columna
+            })
+        });
+    }
+
+    const getNavbarActions = async (seccionMenuId:number, grupoId: number) => {
+        return await $fetch('/api/otherService/accion_grupo/allowed_navbar', {
+            method: 'POST',
+            body: JSON.stringify({
+                seccionMenuId: seccionMenuId,
+                grupoId: grupoId
+            })
+        });
+    }
+
     const getNavLinks = async (grupoId: number) => {
         return await $fetch('/api/otherService/accion_grupo/allowed_menus', {
             method: 'POST',
@@ -37,10 +57,23 @@ export const useApi = () => {
         });
     }
 
+    const getTableActions = async (seccionMenuId:number, grupoId: number) => {
+        return await $fetch('/api/otherService/accion_grupo/allowed_table_actions', {
+            method: 'POST',
+            body: JSON.stringify({
+                seccionMenuId: seccionMenuId,
+                grupoId: grupoId
+            })
+        });
+    }
+
     return {
         authentication,
         getBreadcrumbs,
         getNavLinks,
-        getSeccionMenu
+        getSeccionMenu,
+        getInputs,
+        getNavbarActions,
+        getTableActions
     }
 }
