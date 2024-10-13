@@ -57,6 +57,13 @@ export const useApi = () => {
         });
     }
 
+    const getSeccionMenuListFiltered = async(seccionMenu: string, formdata: any) => {
+        return await $fetch('/api/otherService/'+seccionMenu+"/filteredList", {
+            method: 'POST',
+            body: JSON.stringify(formdata),
+        });
+    }
+
     const getTableActions = async (seccionMenuId:number, grupoId: number) => {
         return await $fetch('/api/otherService/accion_grupo/allowed_table_actions', {
             method: 'POST',
@@ -74,6 +81,7 @@ export const useApi = () => {
         getSeccionMenu,
         getInputs,
         getNavbarActions,
-        getTableActions
+        getTableActions,
+        getSeccionMenuListFiltered
     }
 }

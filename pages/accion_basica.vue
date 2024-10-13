@@ -11,9 +11,10 @@
                 </li>
             </ul>
         </nav>
-        <ListaComponent 
+        <ListaComponent v-if="documentIsReady"
             :seccionMenuId="seccionMenuId"
-            :grupo="grupo" />
+            :seccionMenu="seccionMenuDesc"
+            :credentials="credentials" />
     </div>
 </template>
 
@@ -24,14 +25,14 @@
     } = useApi();
     const route = useRoute();
     const useAuth = useAuthenticationStore();
-    const credentials: any = useAuth.credentials;
+    const credentials: any = ref(useAuth.credentials);
     if(credentials === null)
         navigateTo('/login');
     const seccionMenuId = ref(-1);
-    const grupo = ref(credentials.grupo);
-    const seccionMenuDesc = route.path.replace("/", "");
+    const seccionMenuDesc = ref(route.path.replace("/", ""));
     const navbarLabel = ref("");
     const breadcrumbs: any = ref([]);
+    const documentIsReady = ref(false);
 
     /*const navigate_breadcrumb = (breadcrumb) => {
         for(const prop in breadcrumbs_states.value)
@@ -42,11 +43,12 @@
 
     onMounted(async () => {
         await nextTick();
-        await getSeccionMenu(seccionMenuDesc).then(response => {
+        await getSeccionMenu(seccionMenuDesc.value).then(response => {
             seccionMenuId.value = response.id;
             navbarLabel.value = response.navbarLabel;
-            getBreadcrumbs(response.id, credentials.grupo.id).then(response => {
+            getBreadcrumbs(response.id, credentials.value.grupo.id).then(response => {
                 breadcrumbs.value = response;
+                documentIsReady.value = true;
             });
         });
         

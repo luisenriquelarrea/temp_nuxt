@@ -8,25 +8,50 @@
     const { 
         getInputs, 
         getNavbarActions,
-        getTableActions 
+        getTableActions,
+        getSeccionMenuListFiltered 
     } = useApi();
+    const {
+        objectClean
+    } = useUtils();
+
     const attrs: any = useAttrs();
-    const seccionMenuId = attrs.seccionMenuId;
-    const grupoId = attrs.grupo.id;
+
+    const off = 0;
+    const limit = 30;
+    const filterData = {
+        userId: attrs.credentials.userId,
+        offset: off,
+        limit: limit
+    };
+    
+    const datatable: any = ref([]);
 
     onMounted(async () => {
         await nextTick();
-        await getInputs(seccionMenuId, 'filtro').then(response => {
+        await getInputs(attrs.seccionMenuId, 'filtro').then(response => {
             console.log(response);
         });
-        await getInputs(seccionMenuId, 'lista').then(response => {
+        await getInputs(attrs.seccionMenuId, 'lista').then(response => {
             console.log(response);
         });
-        await getNavbarActions(seccionMenuId, grupoId).then(response => {
+        await getNavbarActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
             console.log(response);
         });
-        await getTableActions(seccionMenuId, grupoId).then(response => {
+        await getTableActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
             console.log(response);
         });
+        await setTable(0);
     });
+
+    const setTable = async (offset: number) => {
+        const fd = objectClean(filterData);
+        if(fd.limit === undefined)
+            fd.limit = limit;
+        fd.offset = offset;
+        await getSeccionMenuListFiltered(attrs.seccionMenu, fd).then(response => {
+            console.log(response);
+            datatable.value = response;
+        });
+    }
 </script>
