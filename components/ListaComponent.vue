@@ -1,6 +1,9 @@
 <template>
     <div>
-
+        <TableComponent v-if="documentIsReady"
+            :tableColumns="tableColumns"
+            :tableActions="tableActions"
+            :datatable="datatable" />
     </div>
 </template>
 
@@ -25,7 +28,10 @@
         limit: limit
     };
     
+    const tableColumns: any = ref([]);
+    const tableActions: any = ref([]);
     const datatable: any = ref([]);
+    const documentIsReady = ref(false);
 
     onMounted(async () => {
         await nextTick();
@@ -34,12 +40,14 @@
         });
         await getInputs(attrs.seccionMenuId, 'lista').then(response => {
             console.log(response);
+            tableColumns.value = response;
         });
         await getNavbarActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
             console.log(response);
         });
         await getTableActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
             console.log(response);
+            tableActions.value = response;
         });
         await setTable(0);
     });
@@ -52,6 +60,7 @@
         await getSeccionMenuListFiltered(attrs.seccionMenu, fd).then(response => {
             console.log(response);
             datatable.value = response;
+            documentIsReady.value = true;
         });
     }
 </script>
