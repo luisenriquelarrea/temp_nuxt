@@ -66,13 +66,33 @@
         arrayColumn
     } = useUtils();
 
+    const handleAction = (action) => {
+        //const recordId = record.id;
+        console.log(action);
+        /*props.setRecordId(recordId);
+        props.setFormData({
+            'userUpdatedId': props.userId,
+            'updatedAt': mysqlTimeStamp()
+        });
+        if(props.functions[action]){
+            props.functions[action](recordId);
+        }*/
+    }
+
     const renderAction = (action, record) => {
         if(action.callMethod === "xls")
             return null;
-        return () => h('i', {
+        /*return () => h('i', {
             class: "fa fa-"+action.icon+" fa-fw",
             onClick: () => handleAction(String(action.callMethod), record)
-        });
+        });*/
+        return `<i 
+                key=${ action.id } 
+                title=${ action.label }
+                class="fa fa-${action.icon} fa-fw"
+                ${ () => handleAction(action.callMethod)}" >
+
+                </i>`;
         /*if(action.callMethod !== "changeStatus")
             return <i 
                 key={ action.id } 
