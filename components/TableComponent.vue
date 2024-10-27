@@ -32,12 +32,16 @@
             <tbody>
                 <tr v-for="(record, index) in datatable" :key="index">
                     <td v-if="Object.keys(tableActions).length > 0" class="no-print">
-                        <template v-for="(action, index) in tableActions" >
-                            <div v-html="renderAction(action, record)"></div>
-                        </template>
+                        <i v-for="(action, idx) in tableActions" 
+                            :key="idx"
+                            :class="renderAction(action, record)"
+                            @click="handleAction(action.callMethod, record)">
+                        </i>
                     </td>
                     <td v-for="(column, index) in arrayColumn(tableColumns, 'inputName')" 
-                        :key="index" :class="(record['status'] === 0) ? 'record-inactive' : ''">{{record[column]}}
+                        :key="index" 
+                        :class="(record['status'] === 0) ? 'record-inactive' : ''">
+                        {{ record[column] }}
                     </td>
                 </tr>
             </tbody>
@@ -66,7 +70,7 @@
         arrayColumn
     } = useUtils();
 
-    const handleAction = (action) => {
+    const handleAction = (action, record) => {
         //const recordId = record.id;
         console.log(action);
         /*props.setRecordId(recordId);
@@ -80,48 +84,11 @@
     }
 
     const renderAction = (action, record) => {
-        if(action.callMethod === "xls")
+        if(record['status'] === 0 && action.descripcion === 'deactivate')
             return null;
-        /*return () => h('i', {
-            class: "fa fa-"+action.icon+" fa-fw",
-            onClick: () => handleAction(String(action.callMethod), record)
-        });*/
-        return `<i 
-                key=${ action.id } 
-                title=${ action.label }
-                class="fa fa-${action.icon} fa-fw"
-                ${ () => handleAction(action.callMethod)}" >
-
-                </i>`;
-        /*if(action.callMethod !== "changeStatus")
-            return <i 
-                key={ action.id } 
-                title={ action.label }
-                :class="'fa fa-'+action.icon+' fa-fw'"
-                @click="handleAction(String(action.callMethod), record)" >
-
-                </i>
-        if(action.descripcion === "deactivate" && parseInt(record.status) === 0)
+        if(record['status'] === 1 && action.descripcion === 'activate')
             return null;
-        if(action.descripcion === "deactivate" && parseInt(record.status) === 1)
-            return <i 
-                key={ action.id } 
-                title={ action.label }
-                className={`fa fa-pause fa-fw`}
-                style={{"fontSize": '14px'}}
-                onClick={() => handleAction(String(action.callMethod), record) } >
-
-                </i>
-        if(action.descripcion === "activate" && parseInt(record.status) === 0)
-            return <i 
-                key={ action.id } 
-                title={ action.label }
-                className={`fa fa-play fa-fw`}
-                style={{"fontSize": '14px'}}
-                onClick={() => handleAction(String(action.callMethod), record) } >
-
-                </i>*/
-        return null;
+        return 'fa fa-'+action.icon+' fa-fw';
     }
 
     onMounted(async () => {

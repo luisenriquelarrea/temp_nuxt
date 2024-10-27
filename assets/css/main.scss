@@ -144,6 +144,10 @@ td i {
   border: blue solid thick;
 }
 
+.record-inactive {
+  background-color: MistyRose;
+}
+
 @media print
 {    
     .no-print, .no-print * {
