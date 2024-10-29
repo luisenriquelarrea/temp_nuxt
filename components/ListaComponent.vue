@@ -9,6 +9,8 @@
 
 <script setup lang="ts">
     const { 
+        deleteRecord,
+        getById,
         getInputs, 
         getNavbarActions,
         getTableActions,
@@ -63,4 +65,28 @@
             documentIsReady.value = true;
         });
     }
+
+    const update = (recordId: number) => {
+        getById(attrs.seccionMenu, recordId).then(response => {
+            console.log(response);
+        }).catch(error => console.error(error));
+    }
+    
+    const eliminar = (recordId: number) => {
+        deleteRecord(attrs.seccionMenu, recordId).then(response => {
+            console.log(response);
+        }).catch(error => console.error(error));
+    }
+
+    const changeStatus = (recordId: number) => {
+        getById(attrs.seccionMenu, recordId).then(response => {
+            console.log(response);
+        }).catch(error => console.error(error));
+    }
+
+    const functions = {
+        changeStatus: changeStatus,
+        eliminar: eliminar,
+        update: update
+    };
 </script>

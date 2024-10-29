@@ -9,6 +9,12 @@ export const useApi = () => {
         });
     }
 
+    const deleteRecord = async (seccionMenu: string, id: number) => {
+        return await $fetch('/api/otherService/'+seccionMenu+"/"+id, {
+            method: 'DELETE'
+        });
+    }
+
     const getBreadcrumbs = async (seccionMenuId:number, grupoId: number) => {
         return await $fetch('/api/otherService/accion_grupo/allowed_breadcrumbs', {
             method: 'POST',
@@ -16,6 +22,12 @@ export const useApi = () => {
                 seccionMenuId: seccionMenuId,
                 grupoId: grupoId
             })
+        });
+    }
+
+    const getById = async (seccionMenu: string, id: number) => {
+        return await $fetch('/api/otherService/'+seccionMenu+"/"+id, {
+            method: 'GET'
         });
     }
 
@@ -76,7 +88,9 @@ export const useApi = () => {
 
     return {
         authentication,
+        deleteRecord,
         getBreadcrumbs,
+        getById,
         getNavLinks,
         getSeccionMenu,
         getInputs,
