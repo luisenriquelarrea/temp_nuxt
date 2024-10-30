@@ -71,8 +71,11 @@
     } = useUtils();
 
     const handleAction = (action, record) => {
+        if(attrs.functions[action]){
+            const recordId = record.id;
+            attrs.functions[action](recordId);
+        }
         //const recordId = record.id;
-        console.log(action);
         /*props.setRecordId(recordId);
         props.setFormData({
             'userUpdatedId': props.userId,
