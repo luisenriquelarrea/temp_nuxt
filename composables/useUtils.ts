@@ -5,6 +5,20 @@ export const useUtils = () => {
         return [];
     }
 
+    const dateWithTimezone = (date: Date, timezone: number) => {
+        // Create a Date object with the specified timezone
+        const dateWithTimezone = new Date(date.getTime() + timezone * 60 * 60 * 1000);
+        return dateWithTimezone;
+    }
+
+    const flipStatus = (status: number) => {
+        return 1 - status;
+    }
+
+    const mysqlTimeStamp = () => {
+        return dateWithTimezone(new Date(), -6).toISOString().slice(0, 19).replace('T', ' ');
+    }
+
     const objectClean = (obj: any) => {
         for (var propName in obj) {
             if (obj[propName] === null || obj[propName] === undefined 
@@ -17,6 +31,8 @@ export const useUtils = () => {
 
     return {
         arrayColumn,
+        flipStatus,
+        mysqlTimeStamp,
         objectClean
     }
 }

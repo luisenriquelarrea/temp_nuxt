@@ -15,9 +15,12 @@
         getInputs, 
         getNavbarActions,
         getTableActions,
-        getSeccionMenuListFiltered 
+        getSeccionMenuListFiltered,
+        updateRecord
     } = useApi();
     const {
+        flipStatus,
+        mysqlTimeStamp,
         objectClean
     } = useUtils();
 
@@ -44,8 +47,13 @@
     }
 
     const changeStatus = (recordId: number) => {
-        getById(attrs.seccionMenu, recordId).then(response => {
-            console.log(response);
+        getById(attrs.seccionMenu, recordId).then((data: any) => {
+            data.userUpdatedId = attrs.credentials.userId;
+            data.updatedAt = mysqlTimeStamp();
+            data.status = flipStatus(data.status);
+            updateRecord(attrs.seccionMenu, recordId, data).then(response => {
+                console.log(response);
+            }).catch(error => console.error(error));
         }).catch(error => console.error(error));
     }
     
