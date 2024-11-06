@@ -1,6 +1,7 @@
 <template>
     <div>
         <TableComponent v-if="documentIsReady"
+            :key="control"
             :tableColumns="tableColumns"
             :tableActions="tableActions"
             :datatable="datatable"
@@ -42,7 +43,7 @@
     
     const eliminar = (recordId: number) => {
         deleteRecord(attrs.seccionMenu, recordId).then(response => {
-            console.log(response);
+            setTable(0);
         }).catch(error => console.error(error));
     }
 
@@ -52,7 +53,7 @@
             data.updatedAt = mysqlTimeStamp();
             data.status = flipStatus(data.status);
             updateRecord(attrs.seccionMenu, recordId, data).then(response => {
-                console.log(response);
+                setTable(0);
             }).catch(error => console.error(error));
         }).catch(error => console.error(error));
     }
@@ -66,21 +67,19 @@
     const tableActions: any = ref([]);
     const datatable: any = ref([]);
     const documentIsReady = ref(false);
+    const control = ref(0);
 
     onMounted(async () => {
         await nextTick();
         await getInputs(attrs.seccionMenuId, 'filtro').then(response => {
-            console.log(response);
+
         });
         await getInputs(attrs.seccionMenuId, 'lista').then(response => {
-            console.log(response);
             tableColumns.value = response;
         });
         await getNavbarActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
-            console.log(response);
         });
         await getTableActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
-            console.log(response);
             tableActions.value = response;
         });
         await setTable(0);
@@ -92,8 +91,8 @@
             fd.limit = limit;
         fd.offset = offset;
         await getSeccionMenuListFiltered(attrs.seccionMenu, fd).then(response => {
-            console.log(response);
             datatable.value = response;
+            control.value = flipStatus(control.value);
             documentIsReady.value = true;
         });
     }
