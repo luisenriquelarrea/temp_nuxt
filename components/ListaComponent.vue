@@ -6,6 +6,11 @@
             :tableActions="tableActions"
             :datatable="datatable"
             :functions="functions" />
+        <ModalUpdate v-if="showModal"
+            :recordId="recordId"
+            :inputs="inputsModal"
+            :seccionMenuId="attrs.seccionMenuId"
+            :seccionMenu="attrs.seccionMenu" />
     </div>
 </template>
 
@@ -36,8 +41,11 @@
     };
 
     const update = (recordId: number) => {
-        getById(attrs.seccionMenu, recordId).then(response => {
-            console.log(response);
+        getById(attrs.seccionMenu, recordId).then(record => {
+            getInputs(attrs.seccionMenuId, 'modifica').then(response => {
+                inputsModal.value = response;
+                showModal.value = true;
+            }).catch(error => console.error(error));
         }).catch(error => console.error(error));
     }
     
@@ -68,6 +76,9 @@
     const datatable: any = ref([]);
     const documentIsReady = ref(false);
     const control = ref(0);
+    const inputsModal: any = ref([]);
+    const showModal = ref(false);
+    const recordId = ref(-1);
 
     onMounted(async () => {
         await nextTick();
