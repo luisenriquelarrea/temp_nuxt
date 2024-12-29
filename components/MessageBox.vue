@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
     const attrs = useAttrs();
-    const messageType = attrs.messageType;
-    const message = attrs.message;
+    const messageBody: any = attrs.messageBody;
+    const messageType = messageBody.messageType;
+    const message = messageBody.message;
 </script>

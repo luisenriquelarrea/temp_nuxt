@@ -1,9 +1,8 @@
 <template>
     <div class="my-login">
-        <Message-Box 
+        <MessageBox 
             v-show="showMessageBox"
-            :messageType="messageType"
-            :message="messageError" />
+            :messageBody="messageBody" />
         <div class="field">
             <div class="control">
                 <input 
@@ -43,8 +42,10 @@
     const username = ref('');
     const password = ref('');
     const showMessageBox = ref(false);
-    const messageType = "is-danger";
-    const messageError = "Permission not granted.";
+    const messageBody = {
+        messageType: "is-danger",
+        message: "Permission not granted."
+    }
 
     const handleSubmit = () => {
         if(username.value.length > 0 && password.value.length > 0){

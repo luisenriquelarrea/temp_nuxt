@@ -40,10 +40,11 @@
         limit: limit
     };
 
-    const update = (recordId: number) => {
-        getById(attrs.seccionMenu, recordId).then(record => {
+    const update = (id: number) => {
+        getById(attrs.seccionMenu, id).then(record => {
             getInputs(attrs.seccionMenuId, 'modifica').then(response => {
                 inputsModal.value = response;
+                recordId.value = id;
                 showModal.value = true;
             }).catch(error => console.error(error));
         }).catch(error => console.error(error));
