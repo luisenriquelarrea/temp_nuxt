@@ -1,44 +1,44 @@
 <template>
     <div class="modal is-active">
-            <div class="modal-background"></div>
-            <form class="modal-card" :onSubmit="performUpdate">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">Modifica registro</p>
-                    <button @click="closeModal" class="delete" aria-label="close"></button>
-                </header>
-                <section class="modal-card-body">
-                    <MessageBox 
-                        v-if="showMessageBox"
-                        :messageBody="messageBody" />
-                    <EncabezadoComponent
-                        :seccionMenuId="attrs.seccionMenuId"
-                        :seccionMenu="attrs.seccionMenu"
-                        :recordId="attrs.recordId" />
-                    <div class="field" >
-                        <div class="columns is-multiline">
-                            <div class="column is-3" v-for="(input, index) in attrs.inputs" :key="index">
+        <div class="modal-background"></div>
+        <form class="modal-card" :onSubmit="performUpdate">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Modifica registro</p>
+                <button @click="closeModal" class="delete" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <MessageBox 
+                    v-if="showMessageBox"
+                    :messageBody="messageBody" />
+                <EncabezadoComponent
+                    :seccionMenuId="attrs.seccionMenuId"
+                    :seccionMenu="attrs.seccionMenu"
+                    :recordId="attrs.recordId" />
+                <div class="field" >
+                    <div class="columns is-multiline">
+                        <div class="column is-3" v-for="(input, index) in attrs.inputs" :key="index">
                                 
-                            </div>
                         </div>
                     </div>
-                    <MessageBox 
-                        v-if="showMessageBox"
-                        :messageBody="messageBody" />
-                </section>
-                <footer class="modal-card-foot">
-                    <button 
-                        type="submit" 
-                        class="button is-fullwidth" 
-                        :disabled="buttonDisabled">
-                        Guardar cambios
-                    </button>
-                </footer>
-            </form>
-        </div>
+                </div>
+                <MessageBox 
+                    v-if="showMessageBox"
+                    :messageBody="messageBody" />
+            </section>
+            <footer class="modal-card-foot">
+                <button 
+                    type="submit" 
+                    class="button is-fullwidth" 
+                    :disabled="buttonDisabled">
+                    Guardar cambios
+                </button>
+            </footer>
+        </form>
+    </div>
 </template>
 
 <script setup lang="ts">
-    const attrs = useAttrs()
+    const attrs: any = useAttrs()
     const showMessageBox = ref(false);
     const messageBody = ref({
         messageType: "is-success",
@@ -46,10 +46,10 @@
     });
     const buttonDisabled = ref(false);
 
-    //const emit = defineEmits(['refreshTable', 'showMessage'])
+    const emit = defineEmits(["setShowModal"])
 
     const closeModal = () => {
-        
+        emit("setShowModal");
     }
 
     const performUpdate = (event: any) => {

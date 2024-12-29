@@ -10,7 +10,8 @@
             :recordId="recordId"
             :inputs="inputsModal"
             :seccionMenuId="attrs.seccionMenuId"
-            :seccionMenu="attrs.seccionMenu" />
+            :seccionMenu="attrs.seccionMenu"
+            @setShowModal="setShowModal" />
     </div>
 </template>
 
@@ -96,6 +97,10 @@
         });
         await setTable(0);
     });
+
+    const setShowModal = () => {
+        showModal.value = false;
+    }
 
     const setTable = async (offset: number) => {
         const fd = objectClean(filterData);
