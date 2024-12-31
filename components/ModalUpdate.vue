@@ -17,7 +17,8 @@
                 <div class="field" >
                     <div class="columns is-multiline">
                         <div class="column is-3" v-for="(input, index) in attrs.inputs" :key="index">
-                                
+                            <InputText v-if="inputsText.includes(String(input.inputType))"
+                                :inputData="input" />
                         </div>
                     </div>
                 </div>
@@ -45,6 +46,7 @@
         message: "Éxito al modificar registro."
     });
     const buttonDisabled = ref(false);
+    const inputsText = ['text', 'number', 'password', 'date', 'datetime-local'];
 
     const emit = defineEmits(["setShowModal"])
 
