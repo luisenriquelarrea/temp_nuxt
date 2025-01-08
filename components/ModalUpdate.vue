@@ -16,7 +16,7 @@
                     :recordId="attrs.recordId" />
                 <div class="field" >
                     <div class="columns is-multiline">
-                        <div class="column is-3" v-for="(input, index) in attrs.inputs" :key="index">
+                        <div class="column is-12" v-for="(input, index) in attrs.inputs" :key="index">
                             <InputText v-if="inputsText.includes(String(input.inputType))"
                                 :inputData="input" />
                         </div>

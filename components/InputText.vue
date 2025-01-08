@@ -1,26 +1,24 @@
 <template>
     <div>
-            <div v-show="input.newLine === '1'" style="margin-bottom: -25px" class="column is-12" ></div>
-            <div class="column is-6" >
-                <div class="field">
-                    <label class="label"> 
-                        {{ input.inputLabel }}
-                        <span v-show="input.inputRequired === '1'" class="input-required">*</span>
-                    </label>
-                    <div class="control">
-                        <input class="input is-info" 
-                            :id="input.inputId"
-                            :name="input.inputName"
-                            :type="input.inputType" 
-                            :value="text"
-                            :required="input.inputRequired"
-                            @change="handleChange"
-                            @keyDown="(event: any) => handleKeyDown(event)"
-                            :placeholder="input.inputLabel"
-                            :disabled=attrs.disabled />
-                    </div>
-                </div>
+        <div v-show="input.newLine === '1'" style="margin-bottom: -25px" class="column is-12" ></div>
+        <div class="field">
+            <label class="label"> 
+                {{ input.inputLabel }}
+                <span v-show="input.inputRequired === '1'" class="input-required">*</span>
+            </label>
+            <div class="control">
+                <input class="input is-info" 
+                    :id="input.inputId"
+                    :name="input.inputName"
+                    :type="input.inputType" 
+                    :value="text"
+                    :required="input.inputRequired"
+                    @change="handleChange"
+                    @keyDown="(event: any) => handleKeyDown(event)"
+                    :placeholder="input.inputLabel"
+                    :disabled=attrs.disabled />
             </div>
+        </div>
     </div>
 </template>
 
