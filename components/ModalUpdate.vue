@@ -18,7 +18,10 @@
                     <div class="columns is-multiline">
                         <div class="column is-12" v-for="(input, index) in attrs.inputs" :key="index">
                             <InputText v-if="inputsText.includes(String(input.inputType))"
-                                :inputData="input" />
+                                :key="input.inputName"
+                                :inputData="input"
+                                :text="attrs.record[input.inputName] === null ? '' : attrs.record[input.inputName]"
+                                :formdata="attrs.formdata" />
                         </div>
                     </div>
                 </div>
@@ -56,6 +59,6 @@
 
     const performUpdate = (event: any) => {
         event.preventDefault();
-        console.log(77777777);
+        console.log(attrs.formdata);
     }
 </script>

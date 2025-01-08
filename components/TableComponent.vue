@@ -67,23 +67,19 @@
     const datatable = ref(attrs.datatable);
 
     const {
-        arrayColumn
+        arrayColumn,
+        mysqlTimeStamp
     } = useUtils();
 
     const handleAction = (action, record) => {
         if(attrs.functions[action]){
             const recordId = record.id;
+            attrs.formdata.value = {
+                userUpdatedId: attrs.userId,
+                updatedAt: mysqlTimeStamp()
+            }
             attrs.functions[action](recordId);
         }
-        //const recordId = record.id;
-        /*props.setRecordId(recordId);
-        props.setFormData({
-            'userUpdatedId': props.userId,
-            'updatedAt': mysqlTimeStamp()
-        });
-        if(props.functions[action]){
-            props.functions[action](recordId);
-        }*/
     }
 
     const renderAction = (action, record) => {

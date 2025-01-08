@@ -5,12 +5,16 @@
             :tableColumns="tableColumns"
             :tableActions="tableActions"
             :datatable="datatable"
-            :functions="functions" />
+            :functions="functions"
+            :userId="attrs.credentials.userId"
+            :formdata="formdata" />
         <ModalUpdate v-if="showModal"
             :recordId="recordId"
+            :record="record"
             :inputs="inputsModal"
             :seccionMenuId="attrs.seccionMenuId"
             :seccionMenu="attrs.seccionMenu"
+            :formdata="formdata"
             @setShowModal="setShowModal" />
     </div>
 </template>
@@ -42,10 +46,12 @@
     };
 
     const update = (id: number) => {
-        getById(attrs.seccionMenu, id).then(record => {
+        getById(attrs.seccionMenu, id).then(recordResponse => {
             getInputs(attrs.seccionMenuId, 'modifica').then(response => {
+                console.log(record);
                 inputsModal.value = response;
                 recordId.value = id;
+                record.value = recordResponse;
                 showModal.value = true;
             }).catch(error => console.error(error));
         }).catch(error => console.error(error));
@@ -81,6 +87,8 @@
     const inputsModal: any = ref([]);
     const showModal = ref(false);
     const recordId = ref(-1);
+    const record: any = ref({});
+    const formdata: any = ref({});
 
     onMounted(async () => {
         await nextTick();
