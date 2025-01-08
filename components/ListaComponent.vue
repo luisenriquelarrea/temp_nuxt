@@ -15,7 +15,8 @@
             :seccionMenuId="attrs.seccionMenuId"
             :seccionMenu="attrs.seccionMenu"
             :formdata="formdata"
-            @setShowModal="setShowModal" />
+            @setShowModal="setShowModal"
+            @setTable="setTable" />
     </div>
 </template>
 

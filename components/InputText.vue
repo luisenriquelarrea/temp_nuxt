@@ -25,11 +25,12 @@
 <script setup lang="ts">
     const attrs: any = useAttrs();
     const input = attrs.inputData;
-    const text = attrs.text;
+    const text = ref(attrs.text);
 
     const handleChange = (event: any) => {
         const name = event.target.name;
         const value = event.target.value;
+        text.value = value;
         attrs.formdata.value = {
             ...attrs.formdata.value, 
             [name]: value

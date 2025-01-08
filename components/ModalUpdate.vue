@@ -42,6 +42,9 @@
 </template>
 
 <script setup lang="ts">
+    const {
+        updateRecord
+    } = useApi();
     const attrs: any = useAttrs()
     const showMessageBox = ref(false);
     const messageBody = ref({
@@ -51,14 +54,23 @@
     const buttonDisabled = ref(false);
     const inputsText = ['text', 'number', 'password', 'date', 'datetime-local'];
 
-    const emit = defineEmits(["setShowModal"])
+    const emit = defineEmits(["setShowModal", "setTable"])
 
     const closeModal = () => {
         emit("setShowModal");
     }
 
     const performUpdate = (event: any) => {
+        if(buttonDisabled.value)
+            return;
+        buttonDisabled.value = true;
         event.preventDefault();
         console.log(attrs.formdata);
+        for (let [key, value] of Object.entries(attrs.formdata.value))
+            attrs.record[key] = value;
+        updateRecord(attrs.seccionMenu, attrs.recordId, attrs.record).then(response => {
+            showMessageBox.value = true;
+            emit("setTable");
+        }).catch(error => console.error(error));
     }
 </script>
