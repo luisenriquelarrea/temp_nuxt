@@ -1,25 +1,5 @@
 <template>
     <div>
-        <!--<my-message 
-            v-if="my_message"
-            :is_success="is_success"
-            :is_error="is_error"
-            :header="header"
-            :message="message"
-            :key="my_message"
-            @closeMyMessage="close_message"/>
-        <my-modal-update 
-            v-if="get_item_id > 0" 
-            :item_id="get_item_id" 
-            :seccion_menu_id="seccion_menu_id"
-            :seccion_menu_desc="seccion_menu_desc"
-            :isActive="true"
-            @refreshTable="assign_table_data"
-            @showMessage="show_message"
-            :key="get_item_id" />
-        <my-filter 
-            :seccion_menu_id="seccion_menu_id" 
-            @filterTable="filtrar_table_data" /> -->
         <table id="myTable" class="table is-bordered display">
             <thead>
                 <tr>

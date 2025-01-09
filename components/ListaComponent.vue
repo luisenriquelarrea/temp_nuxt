@@ -1,5 +1,11 @@
 <template>
     <div>
+        <FiltersComponent v-if="documentIsReady"
+            :seccionMenuId="attrs.seccionMenuId"
+            :seccionMenu="attrs.seccionMenu"
+            :inputsFilters="inputsFilters"
+            :filterdata="filterdata"
+            @setTable="setTable" />
         <TableComponent v-if="documentIsReady"
             :key="control"
             :tableColumns="tableColumns"
@@ -40,11 +46,23 @@
 
     const off = 0;
     const limit = 30;
-    const filterData = {
+    const filterdata = {
         userId: attrs.credentials.userId,
         offset: off,
         limit: limit
     };
+
+    const inputsFilters: any = ref([]);
+    const tableColumns: any = ref([]);
+    const tableActions: any = ref([]);
+    const datatable: any = ref([]);
+    const documentIsReady = ref(false);
+    const control = ref(0);
+    const inputsModal: any = ref([]);
+    const showModal = ref(false);
+    const recordId = ref(-1);
+    const record: any = ref({});
+    const formdata: any = ref({});
 
     const update = (id: number) => {
         getById(attrs.seccionMenu, id).then(recordResponse => {
@@ -80,21 +98,11 @@
         eliminar: eliminar,
         update: update
     });
-    const tableColumns: any = ref([]);
-    const tableActions: any = ref([]);
-    const datatable: any = ref([]);
-    const documentIsReady = ref(false);
-    const control = ref(0);
-    const inputsModal: any = ref([]);
-    const showModal = ref(false);
-    const recordId = ref(-1);
-    const record: any = ref({});
-    const formdata: any = ref({});
 
     onMounted(async () => {
         await nextTick();
         await getInputs(attrs.seccionMenuId, 'filtro').then(response => {
-
+            inputsFilters.value = response;
         });
         await getInputs(attrs.seccionMenuId, 'lista').then(response => {
             tableColumns.value = response;
@@ -112,7 +120,7 @@
     }
 
     const setTable = async (offset: number) => {
-        const fd = objectClean(filterData);
+        const fd = objectClean(filterdata);
         if(fd.limit === undefined)
             fd.limit = limit;
         fd.offset = offset;

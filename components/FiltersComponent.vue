@@ -1,0 +1,37 @@
+<template>
+    <div>
+        <div class="no-print columns is-multiline" style="margin-bottom: 20px;">
+            <div class="column is-2" v-for="input in attrs.inputsFilters" :key="input.id">
+                <div class="field">
+                    <label class="label is-small"> {{ input.input_label }} </label>
+                    <div class="control">
+                        <InputTextFilter 
+                            :key="input.inputName"
+                            :inputData="input"
+                            text=""
+                            :formdata="attrs.filterdata" />
+                    </div>
+                </div>
+            </div>
+            <div className="column is-12" style="padding: 0"></div>
+            <div class="column is-2">
+                <button id="btn" @click="handleSubmit" class="button is-small is-fullwidth">Filtrar</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+    const attrs: any = useAttrs();
+
+    const emit = defineEmits(["setTable"]);
+
+    const handleSubmit = () => {
+        emit("setTable");
+    }
+
+    window.addEventListener('keypress', e => {
+        if(e.key === 'Enter')
+            document.getElementById('btn')?.click();   
+    });
+</script>
