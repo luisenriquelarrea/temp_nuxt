@@ -7,7 +7,7 @@
                         :key="input.inputName"
                         :inputData="input"
                         text=""
-                        :formdata="attrs.formdata" />
+                        @setFormdata="setFormdata" />
                 </div>
             </div>
             <div :class="`column is-${attrs.buttonSize}`">
@@ -28,12 +28,16 @@
 <script setup lang="ts">
     const attrs: any = useAttrs();
 
-    const emit = defineEmits(["handleSubmit"]);
+    const emit = defineEmits(["handleSubmit", "setFormdata"]);
 
     const inputsText = ['text', 'number', 'password', 'date', 'datetime-local'];
 
     const handleSubmit = (event: any) => {
         event.preventDefault();
         emit("handleSubmit");
+    }
+
+    const setFormdata = (obj: any) => {
+        emit("setFormdata", obj);
     }
 </script>

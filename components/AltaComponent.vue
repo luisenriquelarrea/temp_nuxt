@@ -1,12 +1,18 @@
 <template>
     <div>
+        <MessageBox 
+            v-if="showMessageBox"
+            :messageBody="messageBody" />
         <FormularioComponent v-if="documentIsReady"
             :key="key"
             :inputs="inputs"
-            :formdata="formdata"
             :buttonDisabled="buttonDisabled"
             :buttonSize="3"
-            @handleSubmit="handleSubmit" />
+            @handleSubmit="handleSubmit"
+            @setFormdata="setFormdata" />
+        <MessageBox 
+            v-if="showMessageBox"
+            :messageBody="messageBody" />
     </div>
 </template>
 
@@ -14,23 +20,49 @@
     const attrs: any = useAttrs();
 
     const { 
-        getInputs
+        getInputs,
+        save
     } = useApi();
+
+    const {
+        mysqlTimeStamp,
+        objectClean
+    } = useUtils();
+
+    const initForm = {
+        status: 1,
+        userCreatedId: attrs.credentials.userId,
+        createdAt: mysqlTimeStamp(),
+        updatedAt: mysqlTimeStamp()
+    };
 
     const key = ref(0);
     const inputs: any = ref([]);
     const documentIsReady = ref(false);
     const buttonDisabled = ref(false);
-    const formdata = ref({
-        status: 1,
-        userCreatedId: attrs.credentials.userId
+    const formdata: any = ref(initForm);
+    const showMessageBox = ref(false);
+    const messageBody = ref({
+        messageType: "is-success",
+        message: "Éxito al crear registro."
     });
 
     const handleSubmit = () => {
         if(buttonDisabled.value)
             return;
         buttonDisabled.value = true;
-        console.log(formdata);
+        save(attrs.seccionMenu, objectClean(formdata.value)).then(response => {
+            formdata.value = initForm;
+            buttonDisabled.value = false;
+            showMessageBox.value = true;
+        }).catch(error => console.error(error));
+    }
+
+    const setFormdata = (obj: any) => {
+        formdata.value = {
+            ...formdata.value, 
+            ...obj
+        };
     }
 
     onMounted(async () => {

@@ -27,14 +27,13 @@
     const input = attrs.inputData;
     const text = ref(attrs.text);
 
+    const emit = defineEmits(["setFormdata"]);
+
     const handleChange = (event: any) => {
         const name = event.target.name;
         const value = event.target.value;
         text.value = value;
-        attrs.formdata.value = {
-            ...attrs.formdata.value, 
-            [name]: value
-        };
+        emit("setFormdata", { [name]: value });
     }
 
     const handleKeyDown = (event: any) => {
