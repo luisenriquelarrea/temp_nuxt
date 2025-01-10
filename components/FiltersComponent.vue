@@ -9,7 +9,7 @@
                             :key="input.inputName"
                             :inputData="input"
                             text=""
-                            :formdata="attrs.filterdata" />
+                            @setFilterdata="setFilterdata" />
                     </div>
                 </div>
             </div>
@@ -24,10 +24,14 @@
 <script setup lang="ts">
     const attrs: any = useAttrs();
 
-    const emit = defineEmits(["setTable"]);
+    const emit = defineEmits(["setTable", "setFilterdata"]);
+
+    const setFilterdata = (fd: any) => {
+        emit("setFilterdata", fd);
+    }
 
     const handleSubmit = () => {
-        emit("setTable");
+        emit("setTable", 0);
     }
 
     window.addEventListener('keypress', e => {

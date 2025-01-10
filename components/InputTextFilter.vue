@@ -25,14 +25,13 @@
     const input = attrs.inputData;
     const text = ref(attrs.text);
 
+    const emit = defineEmits(["setFilterdata"]);
+
     const handleChange = (event: any) => {
         const name = event.target.name;
         const value = event.target.value;
         text.value = value;
-        attrs.formdata.value = {
-            ...attrs.formdata.value, 
-            [name]: value
-        };
+        emit("setFilterdata", { [name]: value });
     }
 
     const handleKeyDown = (event: any) => {

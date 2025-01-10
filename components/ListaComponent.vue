@@ -4,7 +4,7 @@
             :seccionMenuId="attrs.seccionMenuId"
             :seccionMenu="attrs.seccionMenu"
             :inputsFilters="inputsFilters"
-            :filterdata="filterdata"
+            @setFilterdata="setFilterdata"
             @setTable="setTable" />
         <TableComponent v-if="documentIsReady"
             :key="control"
@@ -46,7 +46,7 @@
 
     const off = 0;
     const limit = 30;
-    const filterdata = {
+    var filterdata: any = {
         userId: attrs.credentials.userId,
         offset: off,
         limit: limit
@@ -63,6 +63,13 @@
     const recordId = ref(-1);
     const record: any = ref({});
     const formdata: any = ref({});
+
+    const setFilterdata = (obj: any) => {
+        filterdata = {
+            ...filterdata, 
+            ...obj
+        };
+    }
 
     const setFormdata = (obj: any) => {
         formdata.value = {
