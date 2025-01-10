@@ -13,7 +13,7 @@
             :datatable="datatable"
             :functions="functions"
             :userId="attrs.credentials.userId"
-            :formdata="formdata" />
+            @setFormdata="setFormdata" />
         <ModalUpdate v-if="showModal"
             :recordId="recordId"
             :record="record"
@@ -64,10 +64,16 @@
     const record: any = ref({});
     const formdata: any = ref({});
 
+    const setFormdata = (obj: any) => {
+        formdata.value = {
+            ...formdata.value, 
+            ...obj
+        };
+    }
+
     const update = (id: number) => {
         getById(attrs.seccionMenu, id).then(recordResponse => {
             getInputs(attrs.seccionMenuId, 'modifica').then(response => {
-                console.log(record);
                 inputsModal.value = response;
                 recordId.value = id;
                 record.value = recordResponse;

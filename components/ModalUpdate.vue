@@ -21,7 +21,7 @@
                                 :key="input.inputName"
                                 :inputData="input"
                                 :text="attrs.record[input.inputName] === null ? '' : attrs.record[input.inputName]"
-                                :formdata="attrs.formdata" />
+                                @setFormdata="setFormdata" />
                         </div>
                     </div>
                 </div>
@@ -53,11 +53,19 @@
     });
     const buttonDisabled = ref(false);
     const inputsText = ['text', 'number', 'password', 'date', 'datetime-local'];
+    var formdata: any = attrs.formdata;
 
-    const emit = defineEmits(["setShowModal", "setTable"])
+    const emit = defineEmits(["setShowModal", "setTable"]);
 
     const closeModal = () => {
         emit("setShowModal");
+    }
+
+    const setFormdata = (obj: any) => {
+        formdata = {
+            ...formdata, 
+            ...obj
+        };
     }
 
     const performUpdate = (event: any) => {
@@ -65,8 +73,7 @@
             return;
         buttonDisabled.value = true;
         event.preventDefault();
-        console.log(attrs.formdata);
-        for (let [key, value] of Object.entries(attrs.formdata.value))
+        for (let [key, value] of Object.entries(formdata))
             attrs.record[key] = value;
         updateRecord(attrs.seccionMenu, attrs.recordId, attrs.record).then(response => {
             showMessageBox.value = true;

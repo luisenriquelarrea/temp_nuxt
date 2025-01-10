@@ -40,6 +40,8 @@
 <script setup>
     import DataTable from 'datatables.net-dt'
     import DownloadExcel from "vue-json-excel3";
+
+    const emit = defineEmits(["setFormdata"]);
     
     const attrs = useAttrs();
     const tableColumns = ref(attrs.tableColumns);
@@ -54,10 +56,10 @@
     const handleAction = (action, record) => {
         if(attrs.functions[action]){
             const recordId = record.id;
-            attrs.formdata.value = {
+            emit("setFormdata", {
                 userUpdatedId: attrs.userId,
                 updatedAt: mysqlTimeStamp()
-            }
+            });
             attrs.functions[action](recordId);
         }
     }
