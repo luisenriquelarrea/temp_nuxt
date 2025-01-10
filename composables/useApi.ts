@@ -86,6 +86,13 @@ export const useApi = () => {
         });
     }
 
+    const save = async(seccionMenu: string, formdata: any) => {
+        return await $fetch('/api/otherService/'+seccionMenu+"/add", {
+            method: 'POST',
+            body: JSON.stringify(formdata),
+        });
+    }
+
     const updateRecord = async (seccionMenu: string, id: number, formdata: any) => {
         return await $fetch('/api/otherService/'+seccionMenu+"/"+id, {
             method: 'PUT',
@@ -104,6 +111,7 @@ export const useApi = () => {
         getNavbarActions,
         getTableActions,
         getSeccionMenuListFiltered,
-        updateRecord
+        updateRecord,
+        save
     }
 }
