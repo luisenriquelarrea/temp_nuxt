@@ -15,12 +15,12 @@
     "nuxt": "^3.8.2",
     "sass": "^1.69.5",
     "vue": "^3.3.10",
+    "vue-json-excel3": "^1.0.30",
     "vue-router": "^4.2.5"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.5.1",
     "datatables.net-dt": "^1.13.8",
-    "pinia": "^2.1.7",
-    "vue-json-excel3": "^1.0.19"
+    "pinia": "^2.1.7"
   }
 }

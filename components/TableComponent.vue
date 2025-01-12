@@ -26,20 +26,11 @@
                 </tr>
             </tbody>
         </table>
-        <!--<download-excel 
-            v-if="xls_button"
-            class="button"
-            :data="table_data"
-            :fields="table_fields"
-            :name="seccion_menu_desc+'.xlsx'">
-            Excel
-        </download-excel> -->
-    </div><!-- root node -->
+    </div>
 </template>
 
 <script setup>
     import DataTable from 'datatables.net-dt'
-    import DownloadExcel from "vue-json-excel3";
 
     const emit = defineEmits(["setFormdata"]);
     

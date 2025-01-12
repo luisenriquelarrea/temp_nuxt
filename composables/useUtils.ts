@@ -5,6 +5,14 @@ export const useUtils = () => {
         return [];
     }
 
+    const arrayCombine = (array1: any[], array2: any[]) => {
+        const obj: any = {};  
+         array1.forEach((key, index) => { 
+            obj[key] = array2[index];
+        }); 
+        return obj;
+    }
+
     const dateWithTimezone = (date: Date, timezone: number) => {
         // Create a Date object with the specified timezone
         const dateWithTimezone = new Date(date.getTime() + timezone * 60 * 60 * 1000);
@@ -31,6 +39,7 @@ export const useUtils = () => {
 
     return {
         arrayColumn,
+        arrayCombine,
         flipStatus,
         mysqlTimeStamp,
         objectClean

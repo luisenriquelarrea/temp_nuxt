@@ -23,10 +23,19 @@
             :formdata="formdata"
             @setShowModal="setShowModal"
             @setTable="setTable" />
+        <download-excel v-if="xlsIsReady"
+            class="button"
+            :data="datatable"
+            :fields="xlsColumns"
+            type="xlsx"
+            :name="attrs.seccionMenu+'.xlsx'">
+            Excel
+        </download-excel>
     </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
+    import DownloadExcel from "vue-json-excel3";
     const { 
         deleteRecord,
         getById,
@@ -39,46 +48,50 @@
     const {
         flipStatus,
         mysqlTimeStamp,
-        objectClean
+        objectClean,
+        arrayColumn,
+        arrayCombine
     } = useUtils();
 
-    const attrs: any = useAttrs();
+    const attrs = useAttrs();
 
     const off = 0;
     const limit = 30;
-    var filterdata: any = {
+    var filterdata = {
         userId: attrs.credentials.userId,
         offset: off,
         limit: limit
     };
 
-    const inputsFilters: any = ref([]);
-    const tableColumns: any = ref([]);
-    const tableActions: any = ref([]);
-    const datatable: any = ref([]);
+    const inputsFilters = ref([]);
+    const xlsColumns = ref({});
+    const tableColumns = ref([]);
+    const tableActions = ref([]);
+    const datatable = ref([]);
     const documentIsReady = ref(false);
+    const xlsIsReady = ref(false);
     const control = ref(0);
-    const inputsModal: any = ref([]);
+    const inputsModal = ref([]);
     const showModal = ref(false);
     const recordId = ref(-1);
-    const record: any = ref({});
-    const formdata: any = ref({});
+    const record = ref({});
+    const formdata = ref({});
 
-    const setFilterdata = (obj: any) => {
+    const setFilterdata = (obj) => {
         filterdata = {
             ...filterdata, 
             ...obj
         };
     }
 
-    const setFormdata = (obj: any) => {
+    const setFormdata = (obj) => {
         formdata.value = {
             ...formdata.value, 
             ...obj
         };
     }
 
-    const update = (id: number) => {
+    const update = (id) => {
         getById(attrs.seccionMenu, id).then(recordResponse => {
             getInputs(attrs.seccionMenuId, 'modifica').then(response => {
                 inputsModal.value = response;
@@ -89,14 +102,14 @@
         }).catch(error => console.error(error));
     }
     
-    const eliminar = (recordId: number) => {
+    const eliminar = (recordId) => {
         deleteRecord(attrs.seccionMenu, recordId).then(response => {
             setTable(0);
         }).catch(error => console.error(error));
     }
 
-    const changeStatus = (recordId: number) => {
-        getById(attrs.seccionMenu, recordId).then((data: any) => {
+    const changeStatus = (recordId) => {
+        getById(attrs.seccionMenu, recordId).then((data) => {
             data.userUpdatedId = attrs.credentials.userId;
             data.updatedAt = mysqlTimeStamp();
             data.status = flipStatus(data.status);
@@ -106,7 +119,7 @@
         }).catch(error => console.error(error));
     }
     
-    const functions: any = ref({
+    const functions = ref({
         changeStatus: changeStatus,
         eliminar: eliminar,
         update: update
@@ -118,6 +131,9 @@
             inputsFilters.value = response;
         });
         await getInputs(attrs.seccionMenuId, 'lista').then(response => {
+            const labels = arrayColumn(response, "inputLabel");
+            const columns = arrayColumn(response, "inputName");
+            xlsColumns.value = arrayCombine(labels, columns);
             tableColumns.value = response;
         });
         await getNavbarActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
@@ -132,7 +148,7 @@
         showModal.value = false;
     }
 
-    const setTable = async (offset: number) => {
+    const setTable = async (offset) => {
         const fd = objectClean(filterdata);
         if(fd.limit === undefined)
             fd.limit = limit;
@@ -141,6 +157,7 @@
             datatable.value = response;
             control.value = flipStatus(control.value);
             documentIsReady.value = true;
+            xlsIsReady.value = true;
         });
     }
 </script>
