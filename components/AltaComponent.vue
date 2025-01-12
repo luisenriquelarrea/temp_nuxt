@@ -4,7 +4,7 @@
             v-if="showMessageBox"
             :messageBody="messageBody" />
         <FormularioComponent v-if="documentIsReady"
-            :key="key"
+            :key="keyFormulario"
             :inputs="inputs"
             :buttonDisabled="buttonDisabled"
             :buttonSize="3"
@@ -26,7 +26,8 @@
 
     const {
         mysqlTimeStamp,
-        objectClean
+        objectClean,
+        flipStatus
     } = useUtils();
 
     const initForm = {
@@ -36,7 +37,7 @@
         updatedAt: mysqlTimeStamp()
     };
 
-    const key = ref(0);
+    const keyFormulario = ref(0);
     const inputs: any = ref([]);
     const documentIsReady = ref(false);
     const buttonDisabled = ref(false);
@@ -55,6 +56,7 @@
             formdata.value = initForm;
             buttonDisabled.value = false;
             showMessageBox.value = true;
+            keyFormulario.value = flipStatus(keyFormulario.value);
         }).catch(error => console.error(error));
     }
 
