@@ -2,7 +2,7 @@
     <div>
         <nav class="breadcrumb no-print" aria-label="breadcrumbs">
             <ul>
-                <li><a class="my-bread"><b>{{ navbarLabel }}</b></a></li>
+                <li><a class="my-bread" style="color: black;"><b>{{ navbarLabel }}</b></a></li>
                 <li v-for="(breadcrumb, index) in breadcrumbs" :key="index">
                     <a @click="navigate(breadcrumb.callMethod)">
                         <i :class="'fa fa-'+breadcrumb.icon+' fa-fw'"></i>
