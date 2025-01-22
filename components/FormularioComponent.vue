@@ -1,7 +1,7 @@
 <template>
     <div>
         <form :onSubmit="handleSubmit">
-            <div className="columns is-multiline">
+            <div class="columns is-multiline">
                 <div :class="`column is-${input.inputCols}`" v-for="(input, index) in attrs.inputs" :key="index">
                     <InputText v-if="inputsText.includes(String(input.inputType))"
                         :key="input.inputName"

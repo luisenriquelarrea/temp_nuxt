@@ -13,7 +13,7 @@
                     </div>
                 </div>
             </div>
-            <div className="column is-12" style="padding: 0"></div>
+            <div class="column is-12" style="padding: 0"></div>
             <div class="column is-2">
                 <button id="btn" @click="handleSubmit" class="button is-small is-fullwidth">Filtrar</button>
             </div>

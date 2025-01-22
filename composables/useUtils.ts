@@ -37,11 +37,26 @@ export const useUtils = () => {
           return obj;
     }
 
+    const parseString = (str: string) => {
+        str = str.replace(/ /g, "_").toLowerCase();
+        return removeSpecialChars(str);
+    }
+
+    const removeSpecialChars = (str: string) => {
+        str = str.replace(/á/g, "a");
+        str = str.replace(/é/g, "e");
+        str = str.replace(/í/g, "i");
+        str = str.replace(/ó/g, "o");
+        str = str.replace(/ú/g, "u");
+        return str;
+    }
+
     return {
         arrayColumn,
         arrayCombine,
         flipStatus,
         mysqlTimeStamp,
-        objectClean
+        objectClean,
+        parseString
     }
 }
