@@ -34,9 +34,7 @@
 
     const route = useRoute();
     const useAuth = useAuthenticationStore();
-    const credentials: any = ref(useAuth.credentials);
-    if(credentials === null)
-        navigateTo('/login');
+    const credentials: any = useAuth.credentials;
     const seccionMenuId = ref(-1);
     const seccionMenuDesc = ref(route.path.replace("/", ""));
     const navbarLabel = ref("");
@@ -68,7 +66,7 @@
         await getSeccionMenu(seccionMenuDesc.value).then(response => {
             seccionMenuId.value = response.id;
             navbarLabel.value = response.navbarLabel;
-            getBreadcrumbs(response.id, credentials.value.grupo.id).then(response => {
+            getBreadcrumbs(response.id, credentials.grupo.id).then(response => {
                 if(arrayColumn(response, 'descripcion').includes('read'))
                     read();
                 breadcrumbs.value = response;

@@ -29,12 +29,15 @@
 </template>
 
 <script setup lang="ts">
+    const {
+        castNullToString
+    } = useUtils();
     const emit = defineEmits(["setStyle"]);
 
     //const credentials: any = attrs.credentials;
     const useAuth = useAuthenticationStore();
     const credentials:any = useAuth.credentials;
-    if(credentials === null)
+    if(castNullToString(credentials) === "")
         navigateTo('/login');
     
     // Get the Sidebar
@@ -61,7 +64,7 @@
     const logout = () => {
         const useAuth = useAuthenticationStore();
         useAuth.credentials = null;
-        navigateTo('/');
+        navigateTo('/login/');
     };
 
     onMounted(async () => {

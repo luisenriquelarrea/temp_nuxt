@@ -4,14 +4,12 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
     const useAuth = useAuthenticationStore();
-    if(useAuth.isAuthenticated !== null){
-        navigateTo('/dashboard')
-    }
-    else{
-        navigateTo('/login')
-    }
+    if(useAuth.isAuthenticated !== null)
+        navigateTo('/dashboard/');
+    else
+        navigateTo('/login/');
 </script>
 
 <style>
