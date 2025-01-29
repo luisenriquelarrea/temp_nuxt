@@ -18,10 +18,10 @@
                             @click="handleAction(action.callMethod, record)">
                         </i>
                     </td>
-                    <td v-for="(column, index) in arrayColumn(tableColumns, 'inputName')" 
+                    <td v-for="(column, index) in tableColumns" 
                         :key="index" 
                         :class="(record['status'] === 0) ? 'record-inactive' : ''">
-                        {{ record[column] }}
+                        {{ renderColumn(record, column) }}
                     </td>
                 </tr>
             </tbody>
@@ -61,6 +61,29 @@
         if(record['status'] === 1 && action.descripcion === 'activate')
             return null;
         return 'fa fa-'+action.icon+' fa-fw';
+    }
+
+    const renderColumn = (record, column) => {
+        const columnName = column.inputName;
+        if(columnName.includes(".")){
+            const deepColumns = columnName.split(".");
+            var deepRecord = record;
+            deepColumns.forEach(deepColumn => {
+                if(typeof(deepRecord[deepColumn]) === 'object' && String(deepRecord[deepColumn]) !== "null"){
+                    deepRecord = deepRecord[deepColumn]
+                }
+            });
+            return deepRecord[column.inputId];
+        }
+        if(typeof(record[columnName]) === 'object' && String(record[columnName]) !== "null"){
+            return record[columnName][column.inputId];
+        }
+        /*return (columnName.includes("status") && columnsStatus.includes(parseInt(record[columnName])) ) 
+        ? (parseInt(record[columnName])) 
+            ? <i class="fa fa-circle-check" style="color: DodgerBlue; font-size: 17px"></i> 
+            : null
+        : record[columnName];*/
+        return record[columnName];
     }
 
     onMounted(async () => {
