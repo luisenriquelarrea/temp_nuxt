@@ -24,6 +24,7 @@
             @setShowModal="setShowModal"
             @setTable="setTable" />
         <download-excel v-if="xlsIsReady"
+            style="margin-top: 20px;"
             class="button"
             :data="datatable"
             :fields="xlsColumns"

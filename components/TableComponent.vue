@@ -91,6 +91,9 @@
         const table = new DataTable('#myTable', {
             searching: false,
             responsive: true,
+            pageLength: 30,
+            paging: false,
+            info: false,
             language: {
                 url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
             },
