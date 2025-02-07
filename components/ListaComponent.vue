@@ -23,6 +23,19 @@
             :formdata="formdata"
             @setShowModal="setShowModal"
             @setTable="setTable" />
+        <PaginationComponent v-if="documentIsReady"
+            style="margin-top: 20px;"
+            :currentPage="currentPage"
+            :limit="limit"
+            :maxButtons="maxButtons"
+            :totalPages="totalPages"
+            :paginationButtons="paginationButtons"
+            @setCurrentPage="setCurrentPage"
+            @setPaginationButtons="setPaginationButtons"
+            @renderPaginationButtons="renderPaginationButtons"
+            @renderPaginationButtonsReverse="renderPaginationButtonsReverse"
+            @setFilterData="setFilterData"
+            @setTable="setTable" />
         <download-excel v-if="xlsIsReady"
             style="margin-top: 20px;"
             class="button"
@@ -58,6 +71,7 @@
 
     const off = 0;
     const limit = 30;
+    var currentPage = 1;
     var filterdata = {
         userId: attrs.credentials.userId,
         offset: off,
@@ -90,6 +104,26 @@
             ...formdata.value, 
             ...obj
         };
+    }
+
+    const setCurrentPage = () => {
+
+    }
+
+    const setPaginationButtons = () => {
+        
+    }
+
+    const renderPaginationButtons = () => {
+        
+    }
+
+    const renderPaginationButtonsReverse = () => {
+        
+    }
+
+    const setFilterData = () => {
+        
     }
 
     const update = (id) => {
