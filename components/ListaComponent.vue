@@ -5,6 +5,7 @@
             :seccionMenu="attrs.seccionMenu"
             :inputsFilters="inputsFilters"
             @setFilterdata="setFilterdata"
+            @setCountFilteredList="setCountFilteredList"
             @setTable="setTable" />
         <TableComponent v-if="documentIsReady"
             :key="control"
@@ -26,16 +27,10 @@
         <PaginationComponent v-if="documentIsReady"
             style="margin-top: 20px;"
             :currentPage="currentPage"
-            :limit="limit"
-            :maxButtons="maxButtons"
             :totalPages="totalPages"
             :paginationButtons="paginationButtons"
             @setCurrentPage="setCurrentPage"
-            @setPaginationButtons="setPaginationButtons"
-            @renderPaginationButtons="renderPaginationButtons"
-            @renderPaginationButtonsReverse="renderPaginationButtonsReverse"
-            @setFilterData="setFilterData"
-            @setTable="setTable" />
+            @handlePagination="handlePagination" />
         <download-excel v-if="xlsIsReady"
             style="margin-top: 20px;"
             class="button"
@@ -51,6 +46,7 @@
 <script setup>
     import DownloadExcel from "vue-json-excel3";
     const { 
+        countFilteredList,
         deleteRecord,
         getById,
         getInputs, 
@@ -72,6 +68,9 @@
     const off = 0;
     const limit = 30;
     var currentPage = 1;
+    const maxButtons = 7;
+    var totalPages = 0;
+    var paginationButtons = [];
     var filterdata = {
         userId: attrs.credentials.userId,
         offset: off,
@@ -92,6 +91,15 @@
     const record = ref({});
     const formdata = ref({});
 
+    const handlePagination = (page) => {
+        if(parseInt(page) === 1)
+            setPaginationButtons();
+        if(parseInt(page) === totalPages)
+            setPaginationButtonsReverse();
+        const offset = limit * (page - 1);
+        setTable(offset);
+    }
+
     const setFilterdata = (obj) => {
         filterdata = {
             ...filterdata, 
@@ -106,24 +114,53 @@
         };
     }
 
-    const setCurrentPage = () => {
+    const setCountFilteredList = () => {
+        const fd = objectClean(filterdata);
+        const lim = (fd.limit !== undefined) ? fd.limit : limit;
+        countFilteredList(attrs.seccionMenu, fd).then(response => {
+            response.json().then(data => {
+                const tPages = Math.ceil(parseFloat(String(data / lim)));
+                totalPages = tPages;
+                setPaginationButtons();
+            });
+        }).catch(error => console.error(error));
+    }
 
+    const setCurrentPage = (page) => {
+        currentPage = page;
     }
 
     const setPaginationButtons = () => {
-        
+        paginationButtons = renderPaginationButtons();
+    }
+
+    const setPaginationButtonsReverse = () => {
+        paginationButtons = renderPaginationButtonsReverse();
     }
 
     const renderPaginationButtons = () => {
-        
+        var i = 2;
+        var buttons = [];
+        if(totalPages - i  < 1)
+            return buttons;
+        do{
+            buttons.push(i++);
+        }while(i <= maxButtons && i < totalPages);
+        return buttons;
     }
 
     const renderPaginationButtonsReverse = () => {
-        
-    }
-
-    const setFilterData = () => {
-        
+        if(maxButtons >= totalPages)
+            return renderPaginationButtons();
+        var i = totalPages - maxButtons;
+        if(i === 1) i++;
+        var buttons = [];
+        var j = 1;
+        do{
+            buttons.push(i++);
+            j++;
+        }while(j <= maxButtons && i < totalPages);
+        return buttons;
     }
 
     const update = (id) => {
@@ -139,7 +176,7 @@
     
     const eliminar = (recordId) => {
         deleteRecord(attrs.seccionMenu, recordId).then(response => {
-            setTable(0);
+            setTable(currentPage);
         }).catch(error => console.error(error));
     }
 
@@ -149,7 +186,7 @@
             data.updatedAt = mysqlTimeStamp();
             data.status = flipStatus(data.status);
             updateRecord(attrs.seccionMenu, recordId, data).then(response => {
-                setTable(0);
+                setTable(currentPage);
             }).catch(error => console.error(error));
         }).catch(error => console.error(error));
     }
@@ -176,6 +213,7 @@
         await getTableActions(attrs.seccionMenuId, attrs.credentials.grupo.id).then(response => {
             tableActions.value = response;
         });
+        setCountFilteredList();
         await setTable(0);
     });
 

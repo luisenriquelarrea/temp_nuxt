@@ -9,6 +9,13 @@ export const useApi = () => {
         });
     }
 
+    const countFilteredList = async (seccionMenu: string, filter: any) => {
+        return await fetch('/api/otherService/'+seccionMenu+'/countFilteredList', {
+            method: 'POST',
+            body: JSON.stringify(filter),
+        });
+    }
+
     const deleteRecord = async (seccionMenu: string, id: number) => {
         return await $fetch('/api/otherService/'+seccionMenu+"/"+id, {
             method: 'DELETE'
@@ -102,6 +109,7 @@ export const useApi = () => {
 
     return {
         authentication,
+        countFilteredList,
         deleteRecord,
         getBreadcrumbs,
         getById,

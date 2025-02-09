@@ -24,13 +24,14 @@
 <script setup lang="ts">
     const attrs: any = useAttrs();
 
-    const emit = defineEmits(["setTable", "setFilterdata"]);
+    const emit = defineEmits(["setTable", "setFilterdata", "setCountFilteredList"]);
 
     const setFilterdata = (fd: any) => {
         emit("setFilterdata", fd);
     }
 
     const handleSubmit = () => {
+        emit("setCountFilteredList");
         emit("setTable", 0);
     }
 

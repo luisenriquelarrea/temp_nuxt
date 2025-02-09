@@ -6,6 +6,7 @@
             <ul class="pagination-list">
                 <li>
                     <a 
+                        :ref="el => { paginationButtons[1] = el }"
                         href="#" 
                         id="page1"
                         class="pagination-link is-current" 
@@ -18,6 +19,7 @@
                 </li>
                 <li v-for="(page, index) in attrs.paginationButtons" :key="index">
                     <a 
+                        :ref="el => { paginationButtons[page] = el }"
                         href="#" 
                         :id="`page${page}`"
                         class="pagination-link" 
@@ -31,6 +33,7 @@
                 </li>
                 <li>
                     <a 
+                        :ref="el => { paginationButtons[attrs.totalPages] = el }"
                         href="#" 
                         :id="`page${attrs.totalPages}`"
                         class="pagination-link" 
@@ -46,30 +49,21 @@
 
 <script setup lang="ts">
     const attrs: any = useAttrs();
+    const paginationButtons: any = ref([]);
+    var currentPage = attrs.currentPage;
 
     const emit = defineEmits([
         "setCurrentPage", 
-        "setPaginationButtons", 
-        "renderPaginationButtons", 
-        "renderPaginationButtonsReverse",
-        "setTable"
+        "handlePagination"
     ]);
 
     const handleChanges = (page: number) => {
-        emit("setCurrentPage", page);
-        const currentPageElemt = document.getElementById("page"+page);
+        const currentPageElemt = paginationButtons.value[currentPage];
         currentPageElemt!.className = currentPageElemt!.className.replace("is-current", "");
-        const newPageElemt = document.getElementById("page"+page);
+        emit("setCurrentPage", page);
+        currentPage = page;
+        const newPageElemt = paginationButtons.value[page];
         newPageElemt!.className += " is-current";
-        if(page === 1){
-            emit("renderPaginationButtons", attrs.totalPages);
-            emit("setPaginationButtons");
-        }
-        if(page === attrs.totalPages){
-            emit("renderPaginationButtonsReverse", attrs.totalPages);
-            emit("setPaginationButtons");
-        }
-        const offset = attrs.limit * (page - 1);
-        emit("setTable", offset);
+        emit("handlePagination", page);
     }
 </script>
