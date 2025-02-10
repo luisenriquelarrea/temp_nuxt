@@ -6,9 +6,16 @@
                     <label class="label is-small"> {{ input.input_label }} </label>
                     <div class="control">
                         <InputTextFilter 
+                            v-if="input.inputType === 'text'"
                             :key="input.inputName"
                             :inputData="input"
                             text=""
+                            @setFilterdata="setFilterdata" />
+                        <InputSelectFilter
+                            v-if="input.inputType === 'select'"
+                            :key="input.inputName"
+                            :inputData="input"
+                            defaultValue="0"
                             @setFilterdata="setFilterdata" />
                     </div>
                 </div>
