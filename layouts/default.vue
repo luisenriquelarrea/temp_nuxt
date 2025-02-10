@@ -1,6 +1,7 @@
 <template>
     <div v-if="documentIsReady">
         <SideNav
+            class="no-print"
             @setStyle="setStyle" />
         <div class="w3-main my-main" ref="myMain">
             <slot />

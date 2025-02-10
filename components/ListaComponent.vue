@@ -25,6 +25,7 @@
             @setShowModal="setShowModal"
             @setTable="setTable" />
         <PaginationComponent v-if="documentIsReady"
+            class="no-print"
             style="margin-top: 20px;"
             :currentPage="currentPage"
             :totalPages="totalPages"
@@ -33,7 +34,7 @@
             @handlePagination="handlePagination" />
         <download-excel v-if="xlsIsReady"
             style="margin-top: 20px;"
-            class="button"
+            class="button no-print"
             :data="datatable"
             :fields="xlsColumns"
             type="xlsx"
