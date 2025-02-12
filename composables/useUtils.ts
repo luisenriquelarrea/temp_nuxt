@@ -71,6 +71,12 @@ export const useUtils = () => {
         return 1 - status;
     }
 
+    const getObjectValue = (object: any, key: string, defaultValue: any) => {
+        return (object[key] !== undefined) 
+        ? object[key]
+        : defaultValue;
+    }
+
     const mysqlDate = () => {
         return dateWithTimezone(new Date(), -6).toISOString().slice(0, 10);
     }
@@ -132,6 +138,7 @@ export const useUtils = () => {
         castNullToString,
         convertBase64ToFile,
         flipStatus,
+        getObjectValue,
         mysqlDate,
         mysqlTimeStamp,
         toBase64,
