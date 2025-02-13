@@ -21,7 +21,6 @@
     onMounted(async () => {
         await nextTick();
         await getInputs(attrs.seccionMenuId, 'encabezado').then(response => {
-            console.log(response);
             tableColumns.value = response;
         });
         await getById(attrs.seccionMenu, attrs.recordId).then(record => {

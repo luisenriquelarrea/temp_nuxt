@@ -1,7 +1,7 @@
 <template>
     <div class="modal is-active">
         <div class="modal-background"></div>
-        <form class="modal-card" :onSubmit="performUpdate">
+        <form class="modal-card">
             <header class="modal-card-head">
                 <p class="modal-card-title">Modifica registro</p>
                 <button @click="closeModal" class="delete" aria-label="close"></button>
@@ -14,29 +14,17 @@
                     :seccionMenuId="attrs.seccionMenuId"
                     :seccionMenu="attrs.seccionMenu"
                     :recordId="attrs.recordId" />
-                <div class="field" >
-                    <div class="columns is-multiline">
-                        <div class="column is-12" v-for="(input, index) in attrs.inputs" :key="index">
-                            <InputText v-if="inputsText.includes(String(input.inputType))"
-                                :key="input.inputName"
-                                :inputData="input"
-                                :text="attrs.record[input.inputName] === null ? '' : attrs.record[input.inputName]"
-                                @setFormdata="setFormdata" />
-                        </div>
-                    </div>
-                </div>
+                <FormularioComponent 
+                    :inputs="attrs.inputs"
+                    :buttonDisabled="buttonDisabled"
+                    :buttonSize="12"
+                    :record="attrs.record"
+                    @handleSubmit="performUpdate"
+                    @setFormdata="setFormdata" />
                 <MessageBox 
                     v-if="showMessageBox"
                     :messageBody="messageBody" />
             </section>
-            <footer class="modal-card-foot">
-                <button 
-                    type="submit" 
-                    class="button is-fullwidth" 
-                    :disabled="buttonDisabled">
-                    Guardar cambios
-                </button>
-            </footer>
         </form>
     </div>
 </template>
@@ -68,11 +56,10 @@
         };
     }
 
-    const performUpdate = (event: any) => {
+    const performUpdate = () => {
         if(buttonDisabled.value)
             return;
         buttonDisabled.value = true;
-        event.preventDefault();
         for (let [key, value] of Object.entries(formdata))
             attrs.record[key] = value;
         updateRecord(attrs.seccionMenu, attrs.recordId, attrs.record).then(response => {
