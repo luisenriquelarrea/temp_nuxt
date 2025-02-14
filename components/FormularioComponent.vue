@@ -2,7 +2,8 @@
     <div>
         <form :onSubmit="handleSubmit">
             <div class="columns is-multiline">
-                <div :class="`column is-${(attrs.buttonSize) ? attrs.buttonSize : input.inputCols}`" v-for="(input, index) in attrs.inputs" :key="index">
+                <div :class="`column is-${(attrs.buttonSize) ? attrs.buttonSize : input.inputCols}`" 
+                    v-for="(input, index) in attrs.inputs" :key="index">
                     <InputText v-if="inputsText.includes(String(input.inputType))"
                         :key="input.inputName"
                         :inputData="input"
@@ -13,6 +14,12 @@
                         :key="input.inputName"
                         :inputData="input"
                         :defaultValue="getValue(input)"
+                        @setFormdata="setFormdata" />
+                    <InputCheckbox 
+                        v-if="input.inputType === 'checkbox'"
+                        :key="input.inputName"
+                        :inputData="input"
+                        :text="getValue(input)"
                         @setFormdata="setFormdata" />
                 </div>
             </div>
